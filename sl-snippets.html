@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS Snippets Library | Madhu Kumar Sikilammetla</title>
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+.snip-main{padding:3.5rem var(--ph);max-width:1100px;margin:0 auto}
+.snip-cat-mobile{margin-bottom:1.75rem}
+.snip-cat-mobile select{width:100%;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;background:var(--surface);border:1.5px solid var(--border2);color:var(--text);padding:.95rem 1.1rem;border-radius:4px;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235E6779'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1.1rem center}
+.snip-cat-mobile select:focus{outline:none;border-color:var(--gold)}
+.snip-search-bar{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;background:var(--surface);border:1px solid var(--border);padding:.75rem 1.25rem}
+.snip-search-icon{color:var(--muted);font-size:.9rem;flex-shrink:0}
+.snip-search-input{flex:1;background:none;border:none;color:var(--text);font-family:var(--sans);font-size:.92rem;outline:none}
+.snip-search-input::placeholder{color:var(--muted)}
+.snip-search-input:focus{outline:none}
+.snip-count{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--muted);margin-bottom:1.5rem}
+.snippet-grid{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.snippet-card{background:var(--bg2);padding:1.75rem 2rem;cursor:pointer;transition:background .2s;position:relative}
+.snippet-card:hover{background:var(--bg3)}
+.snippet-card.open{background:var(--bg3)}
+.sc-header{display:flex;align-items:flex-start;gap:1rem;justify-content:space-between}
+.sc-left{flex:1;min-width:0}
+.sc-cat-tag{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.35rem}
+.sc-title{font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:.3rem;line-height:1.3}
+.sc-desc{font-family:var(--sans);font-size:.82rem;color:var(--text2);line-height:1.5}
+.sc-meta{display:flex;align-items:center;gap:.65rem;margin-top:.65rem;flex-wrap:wrap}
+.sc-difficulty{font-family:var(--mono);font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .55rem}
+.diff-basic{background:rgba(47,204,163,.08);color:var(--teal);border:1px solid rgba(47,204,163,.2)}
+.diff-inter{background:rgba(123,147,240,.08);color:var(--blue);border:1px solid rgba(123,147,240,.2)}
+.diff-adv{background:rgba(232,99,111,.08);color:var(--red);border:1px solid rgba(232,99,111,.2)}
+.sc-arrow{color:var(--muted);font-size:.8rem;transition:transform .3s;flex-shrink:0;margin-top:.1rem}
+.snippet-card.open .sc-arrow{transform:rotate(180deg)}
+.sc-body{display:none;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.snippet-card.open .sc-body{display:block}
+.sc-section-title{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.6rem;margin-top:1.25rem}
+.sc-section-title:first-child{margin-top:0}
+.sc-plain{font-family:var(--sans);font-size:.85rem;color:var(--text2);line-height:1.65;margin-bottom:.75rem}
+.sc-setup{font-family:var(--sans);font-size:.82rem;color:var(--text2);line-height:1.6;background:var(--surface);border-left:2px solid var(--gold);padding:.75rem 1rem}
+.sc-code-wrap{position:relative;background:var(--bg);border:1px solid var(--border);margin-top:.5rem}
+.sc-code-header{display:flex;align-items:center;justify-content:space-between;padding:.5rem .9rem;border-bottom:1px solid var(--border);background:var(--surface)}
+.sc-code-lang{font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sc-copy-btn{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:none;border:1px solid rgba(232,169,74,.3);padding:.25rem .65rem;cursor:pointer;transition:all .2s}
+.sc-copy-btn:hover{background:var(--gold-dim)}
+.sc-copy-btn.copied{color:var(--teal);border-color:rgba(47,204,163,.3)}
+pre.sc-code{padding:1rem 1.25rem;overflow-x:auto;margin:0;font-family:var(--mono);font-size:.78rem;line-height:1.7;color:var(--text);background:none}
+code.sc-code{display:block}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.cmm{color:#546e7a;font-style:italic}.num{color:#f78c6c}.var{color:#ffcb6b}
+.snip-empty{text-align:center;padding:4rem 2rem;color:var(--muted)}
+.snip-empty p{font-family:var(--sans);font-size:.9rem;margin-top:.75rem}
+@media(max-width:860px){.snip-main{padding:2.5rem var(--ph)}}
+</style>
+</head>
+<body>
+<div class="progress-bar"></div>
+<button class="btt" aria-label="Back to top">↑</button>
+
+<nav>
+  <button class="nav-ham" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <a class="nav-logo" href="index.html"><span class="logo-pulse"></span>MK.</a>
+  <div class="nav-spacer"></div>
+  <ul class="nav-links">
+    <li>
+      <button>Work <span class="nav-chevron">▾</span></button>
+      <div class="nav-dd">
+        <a href="work.html"><span class="dd-icon">🗂️</span>All Projects</a>
+        <a href="case-study-aml.html"><span class="dd-icon">📋</span>Case Study: AML</a>
+        <a href="case-study-bees.html"><span class="dd-icon">🐝</span>Case Study: Bees</a>
+      </div>
+    </li>
+    <li>
+      <button>About <span class="nav-chevron">▾</span></button>
+      <div class="nav-dd">
+        <a href="about.html"><span class="dd-icon">👤</span>About Me</a>
+        <a href="buzz.html"><span class="dd-icon">💬</span>Buzz &amp; Testimonials</a>
+        <a href="certifications.html"><span class="dd-icon">🎓</span>Certifications</a>
+      </div>
+    </li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li>
+      <button onclick="toggleDD(event,this)">Knowledge <span class="nav-chevron">▾</span></button>
+      <div class="nav-dd">
+        <a href="articles.html"><span class="dd-icon">✍️</span>Articles</a>
+        <a href="id-frameworks.html"><span class="dd-icon">🧭</span>ID Cheat Sheet</a>
+        <a href="resources.html"><span class="dd-icon">📦</span>Free Resources</a>
+        <a href="glossary.html"><span class="dd-icon">📖</span>Glossary</a>
+        <a href="sitemap.html"><span class="dd-icon">🗺️</span>Sitemap</a>
+      </div>
+    </li>
+    <li>
+      <button onclick="toggleDD(event,this)">Tools <span class="nav-chevron">▾</span></button>
+      <div class="nav-mega">
+        <div class="nav-mega-col">
+          <span class="nav-mega-title">AI &amp; Demos</span>
+          <a href="ai-analyzer.html"><span class="dd-icon">🤖</span>AI Course Analyzer<span class="dd-new">New</span></a>
+          <a href="lms-demo.html"><span class="dd-icon">🎓</span>LMS Demo</a>
+          <a href="demo-xapi.html"><span class="dd-icon">📡</span>xAPI Demo</a>
+          <a href="demo-storyboard.html"><span class="dd-icon">🗂️</span>Storyboard Gen</a>
+          <a href="demo-template.html"><span class="dd-icon">🔧</span>Patterns</a>
+        </div>
+        <div class="nav-mega-col">
+          <span class="nav-mega-title">Reference Tools</span>
+          <a href="sl-snippets.html"><span class="dd-icon">⚡</span>JS Snippets</a>
+          <a href="accessibility-guide.html"><span class="dd-icon">♿</span>A11y Guide</a>
+          <a href="effort-estimator.html"><span class="dd-icon">📊</span>Effort Estimator</a>
+          <a href="spot-the-bug.html"><span class="dd-icon">🐛</span>Spot the Bug</a>
+          <a href="id-model-selector.html"><span class="dd-icon">🧭</span>ID Selector</a>
+        </div>
+      </div>
+    </li>
+  </ul>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+  <a href="contact.html" class="nav-cta">Let's Talk</a>
+</nav>
+<div class="mobile-menu">
+  <span class="mob-section-title">Portfolio</span>
+  <a href="index.html"><span class="dd-icon">🏠</span>Home</a>
+  <a href="work.html"><span class="dd-icon">🗂️</span>All Projects</a>
+  <a href="case-study-aml.html"><span class="dd-icon">📋</span>Case Study: AML</a>
+  <a href="case-study-bees.html"><span class="dd-icon">🐝</span>Case Study: Bees</a>
+  <span class="mob-section-title">About</span>
+  <a href="about.html"><span class="dd-icon">👤</span>About Me</a>
+  <a href="buzz.html"><span class="dd-icon">💬</span>Buzz &amp; Testimonials</a>
+  <a href="certifications.html"><span class="dd-icon">🎓</span>Certifications</a>
+  <span class="mob-section-title">Services</span>
+  <a href="process.html"><span class="dd-icon">⚙️</span>Process</a>
+  <a href="services.html"><span class="dd-icon">📋</span>Services</a>
+  <span class="mob-section-title">Knowledge</span>
+  <a href="articles.html"><span class="dd-icon">✍️</span>Articles</a>
+  <a href="id-frameworks.html"><span class="dd-icon">🧭</span>ID Cheat Sheet</a>
+  <a href="resources.html"><span class="dd-icon">📦</span>Free Resources</a>
+  <a href="glossary.html"><span class="dd-icon">📖</span>Glossary</a>
+  <span class="mob-section-title">Tools &amp; Demos</span>
+  <a href="ai-analyzer.html"><span class="dd-icon">🤖</span>AI Course Analyzer</a>
+  <a href="sl-snippets.html"><span class="dd-icon">⚡</span>JS Snippets</a>
+  <a href="lms-demo.html"><span class="dd-icon">🎓</span>LMS Demo</a>
+  <a href="accessibility-guide.html"><span class="dd-icon">♿</span>A11y Guide</a>
+  <a href="effort-estimator.html"><span class="dd-icon">📊</span>Effort Estimator</a>
+  <a href="spot-the-bug.html"><span class="dd-icon">🐛</span>Spot the Bug</a>
+  <a href="demo-xapi.html"><span class="dd-icon">📡</span>xAPI Demo</a>
+  <a href="demo-storyboard.html"><span class="dd-icon">🗂️</span>Storyboard Gen</a>
+  <a href="id-model-selector.html"><span class="dd-icon">🧭</span>ID Selector</a>
+  <a href="demo-template.html"><span class="dd-icon">🔧</span>Patterns</a>
+  <span class="mob-section-title">Contact</span>
+  <a href="faq.html"><span class="dd-icon">❓</span>FAQ</a>
+  <a href="sitemap.html"><span class="dd-icon">🗺️</span>Sitemap</a>
+  <a href="contact.html"><span class="dd-icon">✉️</span>Let's Talk</a>
+</div>
+
+<div class="page-hero">
+  <div class="hero-bg-dots"></div>
+  <div class="hero-glow" style="top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(232,169,74,.08) 0%,transparent 65%)"></div>
+  <div class="eyebrow reveal g">Reference Library</div>
+  <h1 class="display-xl reveal d1">JS Snippets <em>Library</em></h1>
+  <p style="font-family:var(--sans);font-size:1.05rem;color:var(--text2);max-width:620px;margin-top:1.1rem;line-height:1.8" class="reveal d2">82 tested, copy-ready JavaScript snippets for Articulate Storyline 360 — navigation, variables, xAPI, quiz logic, accessibility, effects, LMS/SCORM, and utilities. Search, filter by category, or browse everything.</p>
+</div>
+
+<div class="snip-main">
+    <div class="snip-cat-mobile">
+      <select onchange="filterCatMobile(this)" aria-label="Filter by category">
+        <option value="all">⚡ All Snippets (82)</option>
+        <option value="navigation">🧭 Navigation (12)</option>
+        <option value="variables">📦 Variables (10)</option>
+        <option value="xapi">📡 xAPI (14)</option>
+        <option value="quiz">✅ Quiz (12)</option>
+        <option value="accessibility">♿ Accessibility (12)</option>
+        <option value="effects">✨ Effects (8)</option>
+        <option value="lms">🎓 LMS (8)</option>
+        <option value="utilities">🔧 Utilities (6)</option>
+      </select>
+    </div>
+    <div class="snip-search-bar">
+      <span class="snip-search-icon">🔍</span>
+      <input class="snip-search-input" id="snip-search" placeholder="Search snippets — e.g. 'jump to slide', 'send xAPI', 'focus order'..." oninput="searchSnippets()">
+    </div>
+    <div class="snip-count" id="snip-count">Showing all 24 snippets</div>
+    <div class="snippet-grid" id="snippet-grid"></div>
+    <div class="snip-empty" id="snip-empty" style="display:none">
+      <div style="font-size:2rem">🔍</div>
+      <p>No snippets match your search. Try different keywords.</p>
+    </div>
+</div>
+
+<script>
+const snippets = [
+  {cat:'navigation',title:'Jump to Specific Slide',desc:'Navigate to any slide by name or slide number from a JavaScript trigger.',difficulty:'basic',
+   plain:'Use this when you need to jump to a slide that isn\'t the next sequential one — for branching, menu navigation, or conditional routing.',
+   setup:'Add an Execute JavaScript trigger to any button or object. Replace "Slide Name" with your exact slide name from the Story View.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"Slide Name"</span>);
+
+<span class="cmm">// Or jump by slide number (1-indexed)</span>
+<span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="num">3</span>);`,
+   example:'Branching from a menu to module 4, or routing users based on quiz score.'},
+
+  {cat:'navigation',title:'Jump to Scene',desc:'Navigate to the first slide of a named scene — useful for modular course architecture.',difficulty:'basic',
+   plain:'When your course is structured into scenes (Scene 1, Scene 2 etc.) this lets you jump to the start of any scene programmatically.',
+   setup:'Add an Execute JavaScript trigger. The scene name must match exactly as it appears in Storyline\'s scene panel.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="var">player</span>.<span class="fn">GotoScene</span>(<span class="str">"Scene Name"</span>);
+
+<span class="cmm">// Example: go to scene named "Module 2"</span>
+<span class="var">player</span>.<span class="fn">GotoScene</span>(<span class="str">"Module 2"</span>);`,
+   example:'Multi-module courses where learners choose their path from a main menu scene.'},
+
+  {cat:'navigation',title:'Previous / Next Slide',desc:'Navigate programmatically to previous or next slides.',difficulty:'basic',
+   plain:'Replaces default Prev/Next buttons with JavaScript-controlled navigation — useful when you need to add conditional logic before allowing navigation.',
+   setup:'Add to button click triggers. Can be combined with variable checks to block navigation until conditions are met.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="cmm">// Go to next slide</span>
+<span class="var">player</span>.<span class="fn">GotoNextSlide</span>();
+
+<span class="cmm">// Go to previous slide</span>
+<span class="var">player</span>.<span class="fn">GotoPrevSlide</span>();`,
+   example:'Custom navigation bars where you want to prevent moving forward until a condition is true.'},
+
+  {cat:'navigation',title:'Block Navigation Until Condition Met',desc:'Prevent learners from advancing until they\'ve completed a required action.',difficulty:'inter',
+   plain:'This pattern checks a Storyline variable before allowing navigation. If the condition isn\'t met, it alerts the learner instead of navigating.',
+   setup:'Create a True/False variable named "ActivityComplete" in Storyline. Set it to True when the activity is completed. Add this to your Next button.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">complete</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"ActivityComplete"</span>);
+
+<span class="kw">if</span> (<span class="var">complete</span> === <span class="kw">true</span>) {
+  <span class="var">player</span>.<span class="fn">GotoNextSlide</span>();
+} <span class="kw">else</span> {
+  <span class="cmm">// Show message or trigger a layer</span>
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"ShowWarning"</span>, <span class="kw">true</span>);
+}`,
+   example:'Video-gated navigation — learner must watch the full video before Next is available.'},
+
+  {cat:'variables',title:'Get a Storyline Variable',desc:'Read the current value of any Storyline variable from JavaScript.',difficulty:'basic',
+   plain:'GetVar reads the current value of a variable you\'ve created in Storyline. Works for Text, Number, True/False, and Date/Time variables.',
+   setup:'The variable must already exist in Storyline\'s variable panel. Variable names are case-sensitive.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="cmm">// Get a text variable</span>
+<span class="kw">var</span> <span class="var">userName</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"LearnerName"</span>);
+
+<span class="cmm">// Get a number variable</span>
+<span class="kw">var</span> <span class="var">score</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"QuizScore"</span>);
+
+<span class="cmm">// Get a true/false variable</span>
+<span class="kw">var</span> <span class="var">passed</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"HasPassed"</span>);
+
+console.<span class="fn">log</span>(<span class="str">"Name:"</span>, <span class="var">userName</span>, <span class="str">"Score:"</span>, <span class="var">score</span>);`,
+   example:'Reading the learner\'s name from a text entry to personalise a message.'},
+
+  {cat:'variables',title:'Set a Storyline Variable',desc:'Write a new value to any Storyline variable from JavaScript.',difficulty:'basic',
+   plain:'SetVar updates a Storyline variable\'s value. The change immediately reflects anywhere the variable is referenced — text references, conditions, states.',
+   setup:'The variable must already exist in Storyline\'s variable panel. Type must match — don\'t write text to a number variable.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="cmm">// Set a text variable</span>
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"Status"</span>, <span class="str">"Complete"</span>);
+
+<span class="cmm">// Set a number variable</span>
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"Score"</span>, <span class="num">85</span>);
+
+<span class="cmm">// Set a true/false variable</span>
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"ModuleDone"</span>, <span class="kw">true</span>);
+
+<span class="cmm">// Increment a counter</span>
+<span class="kw">var</span> <span class="var">current</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"ClickCount"</span>);
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"ClickCount"</span>, <span class="var">current</span> + <span class="num">1</span>);`,
+   example:'Marking a video as watched when it reaches 90% completion.'},
+
+  {cat:'variables',title:'Store Data in LocalStorage',desc:'Persist data across browser sessions — survives page refresh and course relaunch.',difficulty:'inter',
+   plain:'Storyline variables reset when the course relaunches. LocalStorage persists in the browser until cleared. Use it for user preferences, progress, or personalisation that should survive course exits.',
+   setup:'No Storyline setup needed — this is pure browser API. Be aware: data is browser-specific and will not sync across devices.',
+   code:`<span class="cmm">// Save data</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">"learnerName"</span>, <span class="str">"Madhu"</span>);
+localStorage.<span class="fn">setItem</span>(<span class="str">"lastSlide"</span>, <span class="str">"Module 2: Introduction"</span>);
+
+<span class="cmm">// Read data</span>
+<span class="kw">var</span> <span class="var">name</span> = localStorage.<span class="fn">getItem</span>(<span class="str">"learnerName"</span>);
+<span class="kw">var</span> <span class="var">lastSlide</span> = localStorage.<span class="fn">getItem</span>(<span class="str">"lastSlide"</span>);
+
+<span class="cmm">// Remove a key</span>
+localStorage.<span class="fn">removeItem</span>(<span class="str">"learnerName"</span>);
+
+<span class="cmm">// Write back to Storyline</span>
+<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"SavedName"</span>, <span class="var">name</span>);`,
+   example:'Bookmarking the last visited slide in a non-LMS context, or persisting a learner\'s name entry across sessions.'},
+
+  {cat:'xapi',title:'Send a Basic xAPI Statement',desc:'Fire a custom xAPI statement from Storyline using the ADL xAPI wrapper.',difficulty:'inter',
+   plain:'This sends a real xAPI statement to your LRS. The Actor, Verb, and Object must all follow the xAPI 1.0.3 specification. The verb must use an IRI from the ADL Verb Registry.',
+   setup:'The xAPI wrapper (xapiwrapper.js) must be included in your Storyline course\'s web object or external files. Configure endpoint, username, and password from your LRS.',
+   code:`<span class="kw">var</span> <span class="var">statement</span> = {
+  <span class="str">"actor"</span>: {
+    <span class="str">"name"</span>: <span class="str">"Madhu Kumar"</span>,
+    <span class="str">"mbox"</span>: <span class="str">"mailto:madhu@example.com"</span>
+  },
+  <span class="str">"verb"</span>: {
+    <span class="str">"id"</span>: <span class="str">"http://adlnet.gov/expapi/verbs/completed"</span>,
+    <span class="str">"display"</span>: { <span class="str">"en-US"</span>: <span class="str">"completed"</span> }
+  },
+  <span class="str">"object"</span>: {
+    <span class="str">"id"</span>: <span class="str">"https://yoursite.com/courses/module-1"</span>,
+    <span class="str">"definition"</span>: {
+      <span class="str">"name"</span>: { <span class="str">"en-US"</span>: <span class="str">"Module 1: Introduction"</span> }
+    }
+  }
+};
+
+ADL.XAPIWrapper.<span class="fn">sendStatement</span>(<span class="var">statement</span>, <span class="kw">function</span>(<span class="var">resp</span>) {
+  console.<span class="fn">log</span>(<span class="str">"Statement sent:"</span>, <span class="var">resp</span>.<span class="var">status</span>);
+});`,
+   example:'Sending a "completed" statement when a learner finishes a module, with timestamp and context.'},
+
+  {cat:'xapi',title:'Send xAPI Statement with Score',desc:'Fire a statement that includes a score result — used for assessments.',difficulty:'inter',
+   plain:'The result object lets you include score (raw, scaled, min, max), success, and completion. This is the pattern used for assessment statements in compliant LRS reporting.',
+   setup:'Read the quiz score from a Storyline variable first, then include it in the result object. Scaled score must be between 0.0 and 1.0.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">rawScore</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"QuizScore"</span>); <span class="cmm">// e.g. 75</span>
+<span class="kw">var</span> <span class="var">passed</span> = <span class="var">rawScore</span> >= <span class="num">70</span>;
+
+<span class="kw">var</span> <span class="var">statement</span> = {
+  <span class="str">"actor"</span>: { <span class="str">"name"</span>: <span class="str">"Learner"</span>, <span class="str">"mbox"</span>: <span class="str">"mailto:learner@org.com"</span> },
+  <span class="str">"verb"</span>: {
+    <span class="str">"id"</span>: <span class="var">passed</span>
+      ? <span class="str">"http://adlnet.gov/expapi/verbs/passed"</span>
+      : <span class="str">"http://adlnet.gov/expapi/verbs/failed"</span>,
+    <span class="str">"display"</span>: { <span class="str">"en-US"</span>: <span class="var">passed</span> ? <span class="str">"passed"</span> : <span class="str">"failed"</span> }
+  },
+  <span class="str">"object"</span>: {
+    <span class="str">"id"</span>: <span class="str">"https://yoursite.com/courses/quiz-1"</span>,
+    <span class="str">"definition"</span>: { <span class="str">"name"</span>: { <span class="str">"en-US"</span>: <span class="str">"Module Quiz"</span> } }
+  },
+  <span class="str">"result"</span>: {
+    <span class="str">"score"</span>: {
+      <span class="str">"raw"</span>: <span class="var">rawScore</span>,
+      <span class="str">"min"</span>: <span class="num">0</span>, <span class="str">"max"</span>: <span class="num">100</span>,
+      <span class="str">"scaled"</span>: <span class="var">rawScore</span> / <span class="num">100</span>
+    },
+    <span class="str">"success"</span>: <span class="var">passed</span>,
+    <span class="str">"completion"</span>: <span class="kw">true</span>
+  }
+};
+ADL.XAPIWrapper.<span class="fn">sendStatement</span>(<span class="var">statement</span>);`,
+   example:'Sending a passed/failed statement after a compliance quiz with score and result data.'},
+
+  {cat:'accessibility',title:'Set Explicit Tab Order',desc:'Override Storyline\'s default tab order (creation sequence) with a logical reading order.',difficulty:'inter',
+   plain:'Storyline sets tab order based on the order objects were created — which rarely matches reading order. This code sets tabIndex explicitly on all interactive elements in the correct visual sequence.',
+   setup:'Run this on slide timeline start. Identify all interactive elements on the slide by their ARIA roles or class names. Adjust the selector list to match your specific slide.',
+   code:`<span class="cmm">// Get all focusable elements and reset</span>
+<span class="kw">var</span> <span class="var">elements</span> = document.<span class="fn">querySelectorAll</span>(
+  <span class="str">'[role="button"], [role="link"], input, select, textarea, [tabindex]'</span>
+);
+
+<span class="cmm">// Remove all existing tab order</span>
+<span class="var">elements</span>.<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">el</span>) {
+  <span class="var">el</span>.<span class="var">tabIndex</span> = <span class="num">-1</span>;
+});
+
+<span class="cmm">// Set logical order by selecting elements in reading order</span>
+<span class="kw">var</span> <span class="var">ordered</span> = [
+  document.<span class="fn">getElementById</span>(<span class="str">"heading-element-id"</span>),
+  document.<span class="fn">getElementById</span>(<span class="str">"first-button-id"</span>),
+  document.<span class="fn">getElementById</span>(<span class="str">"second-button-id"</span>),
+  document.<span class="fn">getElementById</span>(<span class="str">"nav-next-id"</span>)
+];
+
+<span class="var">ordered</span>.<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">el</span>, <span class="var">i</span>) {
+  <span class="kw">if</span> (<span class="var">el</span>) <span class="var">el</span>.<span class="var">tabIndex</span> = <span class="var">i</span> + <span class="num">1</span>;
+});`,
+   example:'Any interactive course slide — especially drag and drop, clickable scenarios, or multi-button layouts.'},
+
+  {cat:'accessibility',title:'Add ARIA Live Region Announcement',desc:'Announce dynamic content changes to screen readers without moving focus.',difficulty:'adv',
+   plain:'When content updates (score changes, feedback appears, state changes) screen readers won\'t notice unless you explicitly announce it. ARIA live regions broadcast changes automatically.',
+   setup:'Add a hidden div to your slide\'s HTML layer. Set its aria-live attribute. Then update its text from JavaScript whenever content changes that screen readers should announce.',
+   code:`<span class="cmm">// Create a live region if it doesn't exist</span>
+<span class="kw">function</span> <span class="fn">announce</span>(<span class="var">message</span>) {
+  <span class="kw">var</span> <span class="var">region</span> = document.<span class="fn">getElementById</span>(<span class="str">"aria-live-region"</span>);
+
+  <span class="kw">if</span> (!<span class="var">region</span>) {
+    <span class="var">region</span> = document.<span class="fn">createElement</span>(<span class="str">"div"</span>);
+    <span class="var">region</span>.<span class="var">id</span> = <span class="str">"aria-live-region"</span>;
+    <span class="var">region</span>.<span class="fn">setAttribute</span>(<span class="str">"aria-live"</span>, <span class="str">"polite"</span>);
+    <span class="var">region</span>.<span class="fn">setAttribute</span>(<span class="str">"aria-atomic"</span>, <span class="str">"true"</span>);
+    <span class="var">region</span>.<span class="var">style</span>.<span class="var">cssText</span> = <span class="str">"position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"</span>;
+    document.<span class="var">body</span>.<span class="fn">appendChild</span>(<span class="var">region</span>);
+  }
+
+  <span class="cmm">// Clear then set — forces re-read even for same text</span>
+  <span class="var">region</span>.<span class="var">textContent</span> = <span class="str">""</span>;
+  setTimeout(<span class="kw">function</span>() {
+    <span class="var">region</span>.<span class="var">textContent</span> = <span class="var">message</span>;
+  }, <span class="num">100</span>);
+}
+
+<span class="cmm">// Usage:</span>
+<span class="fn">announce</span>(<span class="str">"Correct! Your score is now 80 out of 100."</span>);
+<span class="fn">announce</span>(<span class="str">"Incorrect. The correct answer is B. Amy Edmondson."</span>);`,
+   example:'Quiz feedback, drag and drop result announcements, timer countdowns.'},
+
+  {cat:'accessibility',title:'Trap Focus in Modal Layer',desc:'Keep keyboard focus inside a modal/popup layer while it\'s open — prevents focus escaping to background.',difficulty:'adv',
+   plain:'When a modal or feedback layer opens, keyboard users can Tab to background elements — which breaks accessibility. Focus trapping keeps all Tab presses inside the modal until it closes.',
+   setup:'Call trapFocus when a layer opens, releaseFocus when it closes. Pass the modal container element as the argument.',
+   code:`<span class="kw">var</span> <span class="var">savedFocus</span> = <span class="kw">null</span>;
+
+<span class="kw">function</span> <span class="fn">trapFocus</span>(<span class="var">modalEl</span>) {
+  <span class="var">savedFocus</span> = document.<span class="var">activeElement</span>;
+  <span class="kw">var</span> <span class="var">focusable</span> = <span class="var">modalEl</span>.<span class="fn">querySelectorAll</span>(
+    <span class="str">'[tabindex]:not([tabindex="-1"]), button, a[href], input'</span>
+  );
+  <span class="kw">var</span> <span class="var">first</span> = <span class="var">focusable</span>[<span class="num">0</span>];
+  <span class="kw">var</span> <span class="var">last</span> = <span class="var">focusable</span>[<span class="var">focusable</span>.<span class="var">length</span> - <span class="num">1</span>];
+  <span class="kw">if</span> (<span class="var">first</span>) <span class="var">first</span>.<span class="fn">focus</span>();
+
+  <span class="var">modalEl</span>.<span class="fn">addEventListener</span>(<span class="str">"keydown"</span>, <span class="kw">function</span>(<span class="var">e</span>) {
+    <span class="kw">if</span> (<span class="var">e</span>.<span class="var">key</span> !== <span class="str">"Tab"</span>) <span class="kw">return</span>;
+    <span class="kw">if</span> (<span class="var">e</span>.<span class="var">shiftKey</span>) {
+      <span class="kw">if</span> (document.<span class="var">activeElement</span> === <span class="var">first</span>) {
+        <span class="var">e</span>.<span class="fn">preventDefault</span>(); <span class="var">last</span>.<span class="fn">focus</span>();
+      }
+    } <span class="kw">else</span> {
+      <span class="kw">if</span> (document.<span class="var">activeElement</span> === <span class="var">last</span>) {
+        <span class="var">e</span>.<span class="fn">preventDefault</span>(); <span class="var">first</span>.<span class="fn">focus</span>();
+      }
+    }
+  });
+}
+
+<span class="kw">function</span> <span class="fn">releaseFocus</span>() {
+  <span class="kw">if</span> (<span class="var">savedFocus</span>) <span class="var">savedFocus</span>.<span class="fn">focus</span>();
+}`,
+   example:'Feedback layers, popup modals, glossary panels — anywhere that opens over existing content.'},
+
+  {cat:'quiz',title:'Get Quiz Score and Result',desc:'Read the current quiz score and pass/fail result from Storyline variables.',difficulty:'basic',
+   plain:'Storyline stores quiz scores in built-in variables. This snippet reads them and uses the values to make decisions or fire xAPI statements.',
+   setup:'These variable names are Storyline built-ins — they exist in every quiz project automatically. Passing score must be set in the quiz properties.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="cmm">// Built-in Storyline quiz variables</span>
+<span class="kw">var</span> <span class="var">rawScore</span>  = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"Player.Quiz.rawScore"</span>);
+<span class="kw">var</span> <span class="var">pctScore</span>  = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"Player.Quiz.percentageScore"</span>);
+<span class="kw">var</span> <span class="var">passed</span>   = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"Player.Quiz.passed"</span>); <span class="cmm">// true/false</span>
+
+<span class="cmm">// Custom result routing</span>
+<span class="kw">if</span> (<span class="var">passed</span>) {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"ShowCertificate"</span>, <span class="kw">true</span>);
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"Certificate Slide"</span>);
+} <span class="kw">else</span> {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"ShowRetry"</span>, <span class="kw">true</span>);
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"Retry Slide"</span>);
+}`,
+   example:'Routing to a certificate slide on pass or a review slide on fail, based on actual quiz result.'},
+
+  {cat:'quiz',title:'Reset Quiz Attempt',desc:'Programmatically reset all quiz answers and retry variables.',difficulty:'inter',
+   plain:'Allows learners to retry a quiz cleanly — clears answers, resets score variables, and optionally routes back to the first quiz question.',
+   setup:'Call this from a "Retry Quiz" button. The quiz must have Retry enabled in its properties. Variable names may differ based on your quiz setup.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="cmm">// Reset score variables</span>
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"QuizScore"</span>, <span class="num">0</span>);
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"QuizAttempts"</span>, <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"QuizAttempts"</span>) + <span class="num">1</span>);
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"HasPassed"</span>, <span class="kw">false</span>);
+
+<span class="cmm">// Reset all quiz question states</span>
+<span class="kw">var</span> <span class="var">answers</span> = [<span class="str">"Q1Answer"</span>, <span class="str">"Q2Answer"</span>, <span class="str">"Q3Answer"</span>];
+<span class="var">answers</span>.<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">v</span>) {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="var">v</span>, <span class="str">""</span>);
+});
+
+<span class="cmm">// Navigate back to first question</span>
+<span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"Question 1"</span>);`,
+   example:'A "Try Again" button on the failure results slide that resets and routes the learner back.'},
+
+  {cat:'effects',title:'Animate Text In on Timeline',desc:'Fade and slide text into view on a custom trigger rather than Storyline\'s built-in animations.',difficulty:'inter',
+   plain:'Storyline\'s built-in animations can\'t be triggered from JavaScript. This snippet applies CSS transitions manually, giving you full control over timing and sequence.',
+   setup:'Find the element\'s ID from the slide\'s HTML layer or by inspecting in browser DevTools. Set initial opacity:0 in the object\'s custom state or via CSS.',
+   code:`<span class="kw">function</span> <span class="fn">animateIn</span>(<span class="var">elementId</span>, <span class="var">delay</span>) {
+  <span class="var">delay</span> = <span class="var">delay</span> || <span class="num">0</span>;
+  <span class="kw">var</span> <span class="var">el</span> = document.<span class="fn">getElementById</span>(<span class="var">elementId</span>);
+  <span class="kw">if</span> (!<span class="var">el</span>) <span class="kw">return</span>;
+
+  <span class="var">el</span>.<span class="var">style</span>.<span class="var">opacity</span> = <span class="str">"0"</span>;
+  <span class="var">el</span>.<span class="var">style</span>.<span class="var">transform</span> = <span class="str">"translateY(20px)"</span>;
+  <span class="var">el</span>.<span class="var">style</span>.<span class="var">transition</span> = <span class="str">"opacity 0.6s ease, transform 0.6s ease"</span>;
+
+  setTimeout(<span class="kw">function</span>() {
+    <span class="var">el</span>.<span class="var">style</span>.<span class="var">opacity</span> = <span class="str">"1"</span>;
+    <span class="var">el</span>.<span class="var">style</span>.<span class="var">transform</span> = <span class="str">"translateY(0)"</span>;
+  }, <span class="var">delay</span>);
+}
+
+<span class="cmm">// Animate multiple elements in sequence</span>
+<span class="fn">animateIn</span>(<span class="str">"heading-id"</span>, <span class="num">0</span>);
+<span class="fn">animateIn</span>(<span class="str">"body-text-id"</span>, <span class="num">300</span>);
+<span class="fn">animateIn</span>(<span class="str">"button-id"</span>, <span class="num">600</span>);`,
+   example:'A course intro slide where heading, body text, and button animate in sequentially on load.'},
+
+  {cat:'lms',title:'Report Completion to SCORM LMS',desc:'Set SCORM completion status from JavaScript — bypasses the default Storyline trigger.',difficulty:'adv',
+   plain:'Normally Storyline handles SCORM completion automatically. But for custom completion logic (e.g. completed only after watching a video AND passing a quiz), you need to set the status manually.',
+   setup:'This uses the raw SCORM 1.2 API. For SCORM 2004, replace API with SCORM2004 API calls. Must run while the course is still open — not on a layer or slide that closes immediately.',
+   code:`<span class="kw">function</span> <span class="fn">setScormComplete</span>() {
+  <span class="kw">var</span> <span class="var">api</span> = <span class="kw">null</span>;
+  <span class="kw">var</span> <span class="var">win</span> = window;
+
+  <span class="cmm">// Find the SCORM API</span>
+  <span class="kw">while</span> (<span class="var">win</span> && !<span class="var">api</span>) {
+    <span class="kw">if</span> (<span class="var">win</span>.<span class="var">API</span>) <span class="var">api</span> = <span class="var">win</span>.<span class="var">API</span>;
+    <span class="var">win</span> = <span class="var">win</span>.<span class="var">parent</span> !== <span class="var">win</span> ? <span class="var">win</span>.<span class="var">parent</span> : <span class="kw">null</span>;
+  }
+
+  <span class="kw">if</span> (!<span class="var">api</span>) {
+    console.<span class="fn">warn</span>(<span class="str">"SCORM API not found"</span>);
+    <span class="kw">return</span>;
+  }
+
+  <span class="cmm">// Set completion and success</span>
+  <span class="var">api</span>.<span class="fn">LMSSetValue</span>(<span class="str">"cmi.core.lesson_status"</span>, <span class="str">"passed"</span>);
+  <span class="var">api</span>.<span class="fn">LMSSetValue</span>(<span class="str">"cmi.core.score.raw"</span>, <span class="str">"85"</span>);
+  <span class="var">api</span>.<span class="fn">LMSSetValue</span>(<span class="str">"cmi.core.score.min"</span>, <span class="str">"0"</span>);
+  <span class="var">api</span>.<span class="fn">LMSSetValue</span>(<span class="str">"cmi.core.score.max"</span>, <span class="str">"100"</span>);
+  <span class="var">api</span>.<span class="fn">LMSCommit</span>(<span class="str">""</span>);
+}
+
+<span class="cmm">// Call when custom completion condition is met</span>
+<span class="fn">setScormComplete</span>();`,
+   example:'Marking a course complete only after the learner has watched a video AND answered a reflection question.'},
+
+  {cat:'utilities',title:'Detect Mobile Device',desc:'Check if the learner is on a mobile or touch device and adapt the experience.',difficulty:'basic',
+   plain:'Lets you serve different content, layouts, or interactions depending on the device type. Useful for courses that behave differently on mobile vs desktop.',
+   setup:'Run on slide load. Store the result in a Storyline variable and use it in triggers and conditions throughout the course.',
+   code:`<span class="kw">function</span> <span class="fn">isMobile</span>() {
+  <span class="kw">return</span> /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i
+    .<span class="fn">test</span>(navigator.<span class="var">userAgent</span>)
+    || (<span class="str">'ontouchstart'</span> <span class="kw">in</span> window)
+    || (navigator.<span class="var">maxTouchPoints</span> > <span class="num">0</span>);
+}
+
+<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">if</span> (<span class="fn">isMobile</span>()) {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"DeviceType"</span>, <span class="str">"mobile"</span>);
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"IsMobile"</span>, <span class="kw">true</span>);
+  console.<span class="fn">log</span>(<span class="str">"Mobile device detected"</span>);
+} <span class="kw">else</span> {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"DeviceType"</span>, <span class="str">"desktop"</span>);
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"IsMobile"</span>, <span class="kw">false</span>);
+}`,
+   example:'Showing simplified drag-and-drop for mobile, or switching to tap-based navigation instead of hover.'},
+
+  {cat:'utilities',title:'Format Current Date and Time',desc:'Get the current date/time in any format and write it to a Storyline variable.',difficulty:'basic',
+   plain:'Storyline\'s built-in date variables are limited in formatting. This gives you full control over date format — useful for certificates, timestamps, and personalised messages.',
+   setup:'Create a Text variable in Storyline to receive the formatted date. Call this snippet on the slide or layer where you need the date to appear.',
+   code:`<span class="kw">function</span> <span class="fn">getFormattedDate</span>() {
+  <span class="kw">var</span> <span class="var">now</span> = <span class="kw">new</span> Date();
+  <span class="kw">var</span> <span class="var">months</span> = [
+    <span class="str">"January"</span>,<span class="str">"February"</span>,<span class="str">"March"</span>,<span class="str">"April"</span>,<span class="str">"May"</span>,<span class="str">"June"</span>,
+    <span class="str">"July"</span>,<span class="str">"August"</span>,<span class="str">"September"</span>,<span class="str">"October"</span>,<span class="str">"November"</span>,<span class="str">"December"</span>
+  ];
+  <span class="kw">return</span> <span class="var">now</span>.<span class="fn">getDate</span>() + <span class="str">" "</span> +
+         <span class="var">months</span>[<span class="var">now</span>.<span class="fn">getMonth</span>()] + <span class="str">" "</span> +
+         <span class="var">now</span>.<span class="fn">getFullYear</span>();
+}
+
+<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"CompletionDate"</span>, <span class="fn">getFormattedDate</span>());
+<span class="cmm">// Output example: "18 May 2026"</span>`,
+   example:'Writing the completion date onto a certificate slide automatically when the learner finishes.'},
+
+  {cat:'effects',title:'Confetti Celebration on Completion',desc:'Trigger a confetti animation when a learner passes or completes a milestone.',difficulty:'inter',
+   plain:'A confetti burst adds genuine delight to completion moments. Runs entirely in the browser — no external libraries needed. Particles rain down for 3 seconds.',
+   setup:'Add this to your completion or certificate slide. It runs automatically when the slide loads.',
+   code:`<span class="kw">function</span> <span class="fn">confettiBurst</span>() {
+  <span class="kw">var</span> <span class="var">colors</span> = [<span class="str">"#F0B429"</span>, <span class="str">"#5B9CF6"</span>, <span class="str">"#2FCCA1"</span>, <span class="str">"#F06B6B"</span>, <span class="str">"#ffffff"</span>];
+  <span class="kw">var</span> <span class="var">count</span> = <span class="num">80</span>;
+
+  <span class="kw">for</span> (<span class="kw">var</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">count</span>; <span class="var">i</span>++) {
+    (<span class="kw">function</span>(<span class="var">i</span>) {
+      setTimeout(<span class="kw">function</span>() {
+        <span class="kw">var</span> <span class="var">p</span> = document.<span class="fn">createElement</span>(<span class="str">"div"</span>);
+        <span class="var">p</span>.<span class="var">style</span>.<span class="var">cssText</span> = [
+          <span class="str">"position:fixed"</span>,
+          <span class="str">"top:-10px"</span>,
+          <span class="str">"left:"</span> + Math.<span class="fn">random</span>() * <span class="num">100</span> + <span class="str">"vw"</span>,
+          <span class="str">"width:"</span> + (Math.<span class="fn">random</span>() * <span class="num">8</span> + <span class="num">4</span>) + <span class="str">"px"</span>,
+          <span class="str">"height:"</span> + (Math.<span class="fn">random</span>() * <span class="num">8</span> + <span class="num">4</span>) + <span class="str">"px"</span>,
+          <span class="str">"background:"</span> + <span class="var">colors</span>[Math.<span class="fn">floor</span>(Math.<span class="fn">random</span>() * <span class="var">colors</span>.<span class="var">length</span>)],
+          <span class="str">"border-radius:"</span> + (Math.<span class="fn">random</span>() > <span class="num">0.5</span> ? <span class="str">"50%"</span> : <span class="str">"2px"</span>),
+          <span class="str">"opacity:1"</span>, <span class="str">"z-index:9999"</span>,
+          <span class="str">"transition:all "</span> + (Math.<span class="fn">random</span>() * <span class="num">2</span> + <span class="num">1</span>) + <span class="str">"s ease"</span>
+        ].<span class="fn">join</span>(<span class="str">";"</span>);
+        document.<span class="var">body</span>.<span class="fn">appendChild</span>(<span class="var">p</span>);
+        setTimeout(<span class="kw">function</span>() {
+          <span class="var">p</span>.<span class="var">style</span>.<span class="var">top</span> = <span class="str">"110vh"</span>;
+          <span class="var">p</span>.<span class="var">style</span>.<span class="var">transform</span> = <span class="str">"rotate("</span> + Math.<span class="fn">random</span>() * <span class="num">720</span> + <span class="str">"deg)"</span>;
+          <span class="var">p</span>.<span class="var">style</span>.<span class="var">opacity</span> = <span class="str">"0"</span>;
+        }, <span class="num">50</span>);
+        setTimeout(<span class="kw">function</span>() { <span class="var">p</span>.<span class="fn">remove</span>(); }, <span class="num">3500</span>);
+      }, <span class="var">i</span> * <span class="num">25</span>);
+    })(<span class="var">i</span>);
+  }
+}
+
+<span class="fn">confettiBurst</span>();`,
+   example:'Certificate slide, quiz pass result slide, or any major milestone completion moment.'},
+
+  {cat:'navigation',title:'Jump to a Different Scene\'s Specific Slide',desc:'Combine scene and slide targeting for deep-linking into modular courses.',difficulty:'inter',
+   plain:'GotoSlide alone only searches the current scene\'s slide list. This pattern is the reliable way to land on an exact slide in a different scene.',
+   setup:'Add an Execute JavaScript trigger. Replace both the scene and slide identifiers with your exact names from Story View.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="cmm">// Go to the scene first, then the specific slide within it</span>
+<span class="var">player</span>.<span class="fn">GotoScene</span>(<span class="str">"Module 3"</span>);
+<span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"3.4"</span>);`,
+   example:'A resource hub slide that links directly into specific lessons across multiple modules.'},
+
+  {cat:'navigation',title:'Open a Lightbox Slide',desc:'Launch a slide as a lightbox overlay without leaving the current slide.',difficulty:'basic',
+   plain:'Lightboxes are normally configured through the Storyline trigger panel, but triggering one from JavaScript lets you open it conditionally based on custom logic.',
+   setup:'Set a variable and pair it with a Storyline trigger: "When this variable changes to true, show Lightbox Slide X."',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"lightboxTrigger"</span>, <span class="kw">true</span>);`,
+   example:'Showing supplementary detail (a glossary term, a policy excerpt) without losing the learner\'s place.'},
+
+  {cat:'navigation',title:'Close Lightbox and Return to Base Slide',desc:'Programmatically close the current lightbox slide.',difficulty:'basic',
+   plain:'Closes whatever lightbox is currently open and returns focus to the slide underneath — useful for a custom "Done" button inside the lightbox content.',
+   setup:'Add to a button inside the lightbox slide itself.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="var">player</span>.<span class="fn">CloseLightbox</span>();`,
+   example:'A custom-styled close button that matches your lightbox content rather than the default X.'},
+
+  {cat:'navigation',title:'Restart the Entire Course',desc:'Reset all variables and return the learner to slide one.',difficulty:'inter',
+   plain:'Useful for a "Retake Course" button on a results or certificate slide. Reloads the Storyline output fresh rather than just navigating back, so every variable resets too.',
+   setup:'Add to a button on your final slide. Check how your LMS handles a resend of "incomplete" after "complete" has already been recorded, since some are stricter than others.',
+   code:`<span class="cmm">// Reload the Storyline output entirely — clears all variables</span>
+window.<span class="var">location</span>.<span class="fn">reload</span>();`,
+   example:'A "Try Again" flow after a failed assessment attempt, where a genuinely fresh start is wanted.'},
+
+  {cat:'navigation',title:'Exit Course and Close the Window',desc:'Close the browser tab or window running the course.',difficulty:'basic',
+   plain:'Most browsers block window.close() on tabs the user opened manually, but it works reliably when the course was launched via window.open() from an LMS launch page — the standard SCORM launch pattern.',
+   setup:'Add to an "Exit Course" button, typically after confirming completion has been recorded.',
+   code:`<span class="kw">try</span> {
+  window.<span class="fn">close</span>();
+} <span class="kw">catch</span> (<span class="var">e</span>) {
+  <span class="cmm">// Fallback if the browser blocks it — show a "you may close this tab" message instead</span>
+  GetPlayer().<span class="fn">SetVar</span>(<span class="str">"showCloseMessage"</span>, <span class="kw">true</span>);
+}`,
+   example:'The final slide of an LMS-launched course, giving learners a clean way to exit.'},
+
+  {cat:'navigation',title:'Branch Based on a Variable\'s Current Value',desc:'Route learners to different slides depending on a stored variable, from a single JavaScript trigger.',difficulty:'inter',
+   plain:'Rather than building a long chain of Storyline "if variable equals X" triggers, this consolidates branching logic into one readable block.',
+   setup:'Add an Execute JavaScript trigger. Replace the variable name and slide targets with your own.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">track</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"learnerTrack"</span>);
+
+<span class="kw">if</span> (<span class="var">track</span> === <span class="str">"beginner"</span>) {
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"2.1"</span>);
+} <span class="kw">else if</span> (<span class="var">track</span> === <span class="str">"advanced"</span>) {
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"4.1"</span>);
+} <span class="kw">else</span> {
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"3.1"</span>);
+}`,
+   example:'Pre-assessment branching that routes learners to a track based on a diagnostic quiz result.'},
+
+  {cat:'navigation',title:'Disable Browser Back Button Navigation',desc:'Prevent the browser back button from breaking the course\'s internal state.',difficulty:'adv',
+   plain:'Learners instinctively hit browser-back, which can desync the course from Storyline\'s internal slide tracking. This traps the back button and redirects it to the course\'s own previous-slide logic instead.',
+   setup:'Add this to the first slide\'s JavaScript, running once on timeline start.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+history.<span class="fn">pushState</span>(<span class="kw">null</span>, <span class="str">""</span>, window.<span class="var">location</span>.<span class="var">href</span>);
+window.<span class="fn">addEventListener</span>(<span class="str">"popstate"</span>, <span class="kw">function</span>() {
+  history.<span class="fn">pushState</span>(<span class="kw">null</span>, <span class="str">""</span>, window.<span class="var">location</span>.<span class="var">href</span>);
+  <span class="var">player</span>.<span class="fn">GotoPrevSlide</span>();
+});`,
+   example:'Compliance courses where accidental navigation-state loss could invalidate a completion record.'},
+
+  {cat:'navigation',title:'Deep Link into a Course from a URL Parameter',desc:'Let an external link land the learner on a specific slide via a URL query parameter.',difficulty:'adv',
+   plain:'Reads a parameter from the launch URL (e.g. ?slide=3.2) and jumps there automatically — useful for linking directly to a specific lesson from an email or help article.',
+   setup:'Run on slide 1\'s timeline start, before any other navigation logic.',
+   code:`<span class="kw">var</span> <span class="var">params</span> = <span class="kw">new</span> <span class="fn">URLSearchParams</span>(window.<span class="var">location</span>.<span class="var">search</span>);
+<span class="kw">var</span> <span class="var">target</span> = <span class="var">params</span>.<span class="fn">get</span>(<span class="str">"slide"</span>);
+
+<span class="kw">if</span> (<span class="var">target</span>) {
+  GetPlayer().<span class="fn">GotoSlide</span>(<span class="var">target</span>);
+}`,
+   example:'A help center article that links "see this in the training" directly to the relevant lesson slide.'},
+
+  {cat:'variables',title:'Convert a Storyline Variable Between Types',desc:'Safely convert a text variable to a number, or a number to text, for calculations or display.',difficulty:'basic',
+   plain:'Storyline variables are strictly typed. A number stored as text will not work in math operations until it is explicitly converted, and vice versa for display.',
+   setup:'Use parseInt or parseFloat to convert text to number. Use String() or template literals to convert number to text.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="cmm">// Text variable to number</span>
+<span class="kw">var</span> <span class="var">numValue</span> = <span class="fn">parseFloat</span>(<span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"textScore"</span>));
+
+<span class="cmm">// Number variable to text</span>
+<span class="kw">var</span> <span class="var">textValue</span> = <span class="fn">String</span>(<span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"numericScore"</span>));
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"displayScore"</span>, <span class="var">textValue</span> + <span class="str">" points"</span>);`,
+   example:'Displaying a calculated score inside a sentence, or reading a manually-entered numeric response.'},
+
+  {cat:'variables',title:'Poll a Variable for Changes',desc:'Watch a Storyline variable and react the moment its value changes, without a trigger for every possible change.',difficulty:'inter',
+   plain:'Storyline triggers can react to variable changes, but for values that update very frequently (like a live timer) a JavaScript polling loop is more efficient than dozens of individual triggers.',
+   setup:'Run once on slide timeline start. Clear the interval when leaving the slide to avoid it running in the background.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">lastValue</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"liveScore"</span>);
+
+<span class="kw">var</span> <span class="var">watcher</span> = setInterval(<span class="kw">function</span>() {
+  <span class="kw">var</span> <span class="var">current</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"liveScore"</span>);
+  <span class="kw">if</span> (<span class="var">current</span> !== <span class="var">lastValue</span>) {
+    <span class="var">lastValue</span> = <span class="var">current</span>;
+    <span class="cmm">// react to the change here</span>
+    console.<span class="fn">log</span>(<span class="str">"Score updated to "</span> + <span class="var">current</span>);
+  }
+}, <span class="num">200</span>);`,
+   example:'A running score counter or progress meter that updates from several different interactions across a slide.'},
+
+  {cat:'variables',title:'Pass Data Between Slides Using Session Storage',desc:'Store data that survives slide navigation but clears when the browser tab closes.',difficulty:'inter',
+   plain:'Storyline variables already persist across slides within one session, so this is most useful for passing data to or from custom HTML5 web objects that cannot directly read Storyline variables.',
+   setup:'Use on any slide with an embedded web object that needs to share data with the main Storyline timeline.',
+   code:`<span class="cmm">// Writing from Storyline</span>
+<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+sessionStorage.<span class="fn">setItem</span>(<span class="str">"courseProgress"</span>, <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"progressPercent"</span>));
+
+<span class="cmm">// Reading from a web object on another slide</span>
+<span class="kw">var</span> <span class="var">progress</span> = sessionStorage.<span class="fn">getItem</span>(<span class="str">"courseProgress"</span>);`,
+   example:'A custom HTML5 interaction (built outside Storyline) that needs to know the learner\'s current progress.'},
+
+  {cat:'variables',title:'Build a Dynamic Sentence from Multiple Variables',desc:'Assemble a natural-sounding sentence from several stored values for personalized feedback.',difficulty:'basic',
+   plain:'Concatenating variables directly often reads awkwardly. This pattern handles pluralization and missing values gracefully.',
+   setup:'Update the referenced variable names to match your project, then set the result to a text variable displayed on screen.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">name</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"learnerName"</span>) || <span class="str">"there"</span>;
+<span class="kw">var</span> <span class="var">correct</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"correctCount"</span>);
+<span class="kw">var</span> <span class="var">total</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"totalQuestions"</span>);
+
+<span class="kw">var</span> <span class="var">sentence</span> = <span class="str">"Nice work, "</span> + <span class="var">name</span> + <span class="str">"! You got "</span> + <span class="var">correct</span> +
+  <span class="str">" out of "</span> + <span class="var">total</span> + (<span class="var">total</span> === <span class="num">1</span> ? <span class="str">" question"</span> : <span class="str">" questions"</span>) + <span class="str">" right."</span>;
+
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"feedbackSentence"</span>, <span class="var">sentence</span>);`,
+   example:'A personalized results screen that reads naturally instead of showing raw numbers in a template.'},
+
+  {cat:'variables',title:'Increment a Numeric Variable Safely',desc:'Add to a counter variable without risking NaN if it was never initialized.',difficulty:'basic',
+   plain:'If a numeric variable has never been set, GetVar can return an unexpected value depending on Storyline version. This guards against that before doing math on it.',
+   setup:'Use anywhere a running count needs to increase — attempts, points, items viewed.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">current</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"attemptCount"</span>);
+
+<span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">current</span> !== <span class="str">"number"</span> || <span class="fn">isNaN</span>(<span class="var">current</span>)) {
+  <span class="var">current</span> = <span class="num">0</span>;
+}
+
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"attemptCount"</span>, <span class="var">current</span> + <span class="num">1</span>);`,
+   example:'Tracking quiz attempts, retries, or any counter across a course where a clean start cannot be guaranteed.'},
+
+  {cat:'variables',title:'Validate a Text Entry Against a Pattern',desc:'Check that a learner-entered text variable matches an expected format before allowing progress.',difficulty:'inter',
+   plain:'Storyline\'s built-in text entry validation is limited to exact matches. Regular expressions allow format validation — like confirming an entry looks like an email or an employee ID.',
+   setup:'Run when a "Submit" button is clicked, before allowing navigation to the next slide.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">entry</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"employeeIdEntry"</span>);
+<span class="kw">var</span> <span class="var">pattern</span> = <span class="str">/^[A-Z]{2}\\d{4}$/</span>; <span class="cmm">// e.g. AB1234</span>
+
+<span class="kw">if</span> (<span class="var">pattern</span>.<span class="fn">test</span>(<span class="var">entry</span>)) {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"idValid"</span>, <span class="kw">true</span>);
+} <span class="kw">else</span> {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"idValid"</span>, <span class="kw">false</span>);
+}`,
+   example:'A compliance course that requires a valid employee ID format before releasing the certificate.'},
+
+  {cat:'variables',title:'Reset a Group of Variables to Their Defaults',desc:'Clear several related variables at once, such as at the start of a retry attempt.',difficulty:'basic',
+   plain:'Resetting variables one at a time in the trigger panel is tedious for a large group. This handles them all in a single, readable block.',
+   setup:'Add to a "Retry Quiz" or "Start Over" button. List every variable that needs resetting for that flow.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">defaults</span> = {
+  <span class="str">quizScore</span>: <span class="num">0</span>,
+  <span class="str">currentQuestion</span>: <span class="num">1</span>,
+  <span class="str">attemptCount</span>: <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"attemptCount"</span>) + <span class="num">1</span>,
+  <span class="str">quizPassed</span>: <span class="kw">false</span>
+};
+
+Object.<span class="fn">keys</span>(<span class="var">defaults</span>).<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">key</span>) {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="var">key</span>, <span class="var">defaults</span>[<span class="var">key</span>]);
+});`,
+   example:'A quiz retry flow where several tracking variables all need to return to a clean starting state.'},
+
+  {cat:'xapi',title:'Send an xAPI "Completed" Statement',desc:'Report course completion as a proper xAPI verb rather than relying on SCORM status alone.',difficulty:'inter',
+   plain:'SCORM has one blunt completion status. xAPI lets you record the specific moment and actor who completed something, which richer LRS dashboards can report on individually.',
+   setup:'Fires from the final slide. Requires an xAPI wrapper already connected to your LRS endpoint (see the Basic xAPI Statement snippet for the connection pattern).',
+   code:`<span class="kw">var</span> <span class="var">statement</span> = {
+  <span class="str">actor</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+  <span class="str">verb</span>: { <span class="str">id</span>: <span class="str">"http://adlnet.gov/expapi/verbs/completed"</span>, <span class="str">display</span>: {<span class="str">"en-US"</span>: <span class="str">"completed"</span>} },
+  <span class="str">object</span>: {
+    <span class="str">id</span>: window.<span class="var">location</span>.<span class="var">href</span>,
+    <span class="str">definition</span>: { <span class="str">name</span>: {<span class="str">"en-US"</span>: <span class="str">"Course Name"</span>} }
+  }
+};
+<span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">sendStatement</span>(<span class="var">statement</span>);`,
+   example:'Recording course completion in an LRS in a way that is queryable independently of the LMS gradebook.'},
+
+  {cat:'xapi',title:'Send an xAPI Statement with Duration',desc:'Report how long an activity took, formatted in the ISO 8601 duration format xAPI requires.',difficulty:'inter',
+   plain:'xAPI expects durations like "PT4M32S" (4 minutes 32 seconds), not raw seconds. This converts a simple elapsed-seconds count into that format.',
+   setup:'Track elapsed seconds with a timer, then format and send when the activity ends.',
+   code:`<span class="kw">function</span> <span class="fn">toISODuration</span>(<span class="var">totalSeconds</span>) {
+  <span class="kw">var</span> <span class="var">minutes</span> = Math.<span class="fn">floor</span>(<span class="var">totalSeconds</span> / <span class="num">60</span>);
+  <span class="kw">var</span> <span class="var">seconds</span> = Math.<span class="fn">round</span>(<span class="var">totalSeconds</span> % <span class="num">60</span>);
+  <span class="kw">return</span> <span class="str">"PT"</span> + <span class="var">minutes</span> + <span class="str">"M"</span> + <span class="var">seconds</span> + <span class="str">"S"</span>;
+}
+
+<span class="kw">var</span> <span class="var">statement</span> = {
+  <span class="str">actor</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+  <span class="str">verb</span>: { <span class="str">id</span>: <span class="str">"http://adlnet.gov/expapi/verbs/experienced"</span> },
+  <span class="str">object</span>: { <span class="str">id</span>: window.<span class="var">location</span>.<span class="var">href</span> },
+  <span class="str">result</span>: { <span class="str">duration</span>: <span class="fn">toISODuration</span>(<span class="num">272</span>) }
+};`,
+   example:'Reporting time-on-task for a scenario or simulation where duration itself is a meaningful metric.'},
+
+  {cat:'xapi',title:'Detect Whether the LMS Supports xAPI or Only SCORM',desc:'Check which tracking API is available before attempting to use it, so the course does not throw errors in an older LMS.',difficulty:'inter',
+   plain:'Not every LMS supports xAPI even in 2026 — some still only implement SCORM 1.2 or 2004. This checks for the xAPI wrapper before calling it, falling back to SCORM.',
+   setup:'Run once on slide 1, store the result in a variable other triggers can check.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">hasXAPI</span> = (<span class="kw">typeof</span> <span class="var">ADL</span> !== <span class="str">"undefined"</span> && <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>);
+
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"trackingMode"</span>, <span class="var">hasXAPI</span> ? <span class="str">"xapi"</span> : <span class="str">"scorm"</span>);`,
+   example:'A course deployed to multiple client LMSs with inconsistent xAPI support, needing one build to work everywhere.'},
+
+  {cat:'xapi',title:'Send an xAPI Statement for a Video Interaction',desc:'Record when a learner plays, pauses, or completes a video using the xAPI video profile verbs.',difficulty:'adv',
+   plain:'The xAPI video profile has specific verbs (played, paused, completed) that LRS video-analytics dashboards recognize. Using generic verbs loses that reporting.',
+   setup:'Wire to the video\'s play/pause/complete triggers in Storyline, calling this function with the appropriate verb each time.',
+   code:`<span class="kw">function</span> <span class="fn">sendVideoStatement</span>(<span class="var">verbId</span>, <span class="var">verbDisplay</span>) {
+  <span class="kw">var</span> <span class="var">statement</span> = {
+    <span class="str">actor</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+    <span class="str">verb</span>: { <span class="str">id</span>: <span class="str">"https://w3id.org/xapi/video/verbs/"</span> + <span class="var">verbId</span>, <span class="str">display</span>: {<span class="str">"en-US"</span>: <span class="var">verbDisplay</span>} },
+    <span class="str">object</span>: {
+      <span class="str">id</span>: window.<span class="var">location</span>.<span class="var">href</span> + <span class="str">"#video-1"</span>,
+      <span class="str">definition</span>: { <span class="str">type</span>: <span class="str">"https://w3id.org/xapi/video/activity-type/video"</span> }
+    }
+  };
+  <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">sendStatement</span>(<span class="var">statement</span>);
+}
+
+<span class="fn">sendVideoStatement</span>(<span class="str">"played"</span>, <span class="str">"played"</span>);`,
+   example:'A video-heavy course where stakeholders want to know completion rates and drop-off points per video.'},
+
+  {cat:'xapi',title:'Query a Learner\'s Past xAPI Statements',desc:'Retrieve previous statements from the LRS to check history before deciding what to show next.',difficulty:'adv',
+   plain:'Useful for adaptive courses that change behavior based on what a learner has already done — skip a lesson they have already passed, for instance.',
+   setup:'Requires an LRS that permits statement queries from the client (some restrict this for security — check with whoever manages the LRS).',
+   code:`<span class="kw">var</span> <span class="var">query</span> = {
+  <span class="str">agent</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+  <span class="str">verb</span>: <span class="str">"http://adlnet.gov/expapi/verbs/passed"</span>,
+  <span class="str">activity</span>: <span class="str">"https://example.com/course/module-2"</span>
+};
+
+<span class="kw">var</span> <span class="var">result</span> = <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getStatements</span>(<span class="var">query</span>);
+<span class="kw">var</span> <span class="var">alreadyPassed</span> = <span class="var">result</span>.<span class="var">statements</span>.<span class="var">length</span> > <span class="num">0</span>;`,
+   example:'A refresher course that skips modules a learner has already demonstrably passed within the last year.'},
+
+  {cat:'xapi',title:'Send an xAPI Statement with Custom Extensions',desc:'Attach course-specific metadata to a statement using the xAPI extensions field.',difficulty:'adv',
+   plain:'Extensions let you record details the standard xAPI verbs do not cover — a department code, a cohort ID, a specific scenario path taken.',
+   setup:'Use a properly namespaced URI for each extension key, per the xAPI spec, so it does not collide with another system\'s extensions.',
+   code:`<span class="kw">var</span> <span class="var">statement</span> = {
+  <span class="str">actor</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+  <span class="str">verb</span>: { <span class="str">id</span>: <span class="str">"http://adlnet.gov/expapi/verbs/completed"</span> },
+  <span class="str">object</span>: { <span class="str">id</span>: window.<span class="var">location</span>.<span class="var">href</span> },
+  <span class="str">context</span>: {
+    <span class="str">extensions</span>: {
+      <span class="str">"https://example.com/xapi/extensions/department"</span>: <span class="str">"Compliance"</span>,
+      <span class="str">"https://example.com/xapi/extensions/cohort"</span>: <span class="str">"2026-Q3"</span>
+    }
+  }
+};`,
+   example:'Enterprise reporting that needs to segment completion data by department or training cohort.'},
+
+  {cat:'xapi',title:'Track Time Spent on Each Slide via xAPI',desc:'Record a separate statement for time spent per slide rather than only total course duration.',difficulty:'adv',
+   plain:'Total course duration hides which specific slides learners spend the most or least time on. Per-slide tracking reveals where content is confusing or being skipped.',
+   setup:'Start a timer on slide timeline start, send the statement on slide timeline end or when navigating away.',
+   code:`<span class="kw">var</span> <span class="var">slideStartTime</span> = Date.<span class="fn">now</span>();
+
+<span class="cmm">// Call this when leaving the slide</span>
+<span class="kw">function</span> <span class="fn">recordSlideTime</span>(<span class="var">slideName</span>) {
+  <span class="kw">var</span> <span class="var">seconds</span> = Math.<span class="fn">round</span>((Date.<span class="fn">now</span>() - <span class="var">slideStartTime</span>) / <span class="num">1000</span>);
+  <span class="kw">var</span> <span class="var">statement</span> = {
+    <span class="str">actor</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+    <span class="str">verb</span>: { <span class="str">id</span>: <span class="str">"http://adlnet.gov/expapi/verbs/experienced"</span> },
+    <span class="str">object</span>: { <span class="str">id</span>: window.<span class="var">location</span>.<span class="var">href</span> + <span class="str">"#"</span> + <span class="var">slideName</span> },
+    <span class="str">result</span>: { <span class="str">duration</span>: <span class="str">"PT"</span> + <span class="var">seconds</span> + <span class="str">"S"</span> }
+  };
+  <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">sendStatement</span>(<span class="var">statement</span>);
+}`,
+   example:'Diagnosing which slide in a long compliance module learners spend an unusually short or long time on.'},
+
+  {cat:'xapi',title:'Send an xAPI Statement for a Branching Choice',desc:'Record which path a learner chose in a branching scenario as its own trackable event.',difficulty:'inter',
+   plain:'Branching scenario choices are rich data most SCORM setups throw away. xAPI can capture each decision point as a distinct, queryable statement.',
+   setup:'Call from each choice button\'s trigger, passing the specific choice made.',
+   code:`<span class="kw">function</span> <span class="fn">recordChoice</span>(<span class="var">scenarioName</span>, <span class="var">choiceMade</span>) {
+  <span class="kw">var</span> <span class="var">statement</span> = {
+    <span class="str">actor</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+    <span class="str">verb</span>: { <span class="str">id</span>: <span class="str">"http://adlnet.gov/expapi/verbs/responded"</span>, <span class="str">display</span>: {<span class="str">"en-US"</span>: <span class="str">"responded"</span>} },
+    <span class="str">object</span>: { <span class="str">id</span>: window.<span class="var">location</span>.<span class="var">href</span> + <span class="str">"#"</span> + <span class="var">scenarioName</span> },
+    <span class="str">result</span>: { <span class="str">response</span>: <span class="var">choiceMade</span> }
+  };
+  <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">sendStatement</span>(<span class="var">statement</span>);
+}
+
+<span class="fn">recordChoice</span>(<span class="str">"customer-escalation-scenario"</span>, <span class="str">"offered-refund"</span>);`,
+   example:'A leadership or customer-service scenario where the specific decision path matters more than pass/fail.'},
+
+  {cat:'xapi',title:'Handle xAPI Statement Send Failures Gracefully',desc:'Retry or log failed xAPI statement sends instead of silently losing tracking data.',difficulty:'adv',
+   plain:'Network issues or a temporarily unreachable LRS can cause sendStatement to fail silently. This wraps it with a basic retry and a fallback local queue.',
+   setup:'Replace direct sendStatement calls with this wrapper throughout the course.',
+   code:`<span class="kw">function</span> <span class="fn">sendStatementSafely</span>(<span class="var">statement</span>, <span class="var">retries</span>) {
+  <span class="var">retries</span> = <span class="var">retries</span> || <span class="num">2</span>;
+  <span class="kw">try</span> {
+    <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">sendStatement</span>(<span class="var">statement</span>, <span class="kw">function</span>(<span class="var">resp</span>) {
+      <span class="kw">if</span> (!<span class="var">resp</span> && <span class="var">retries</span> > <span class="num">0</span>) {
+        setTimeout(<span class="kw">function</span>() { <span class="fn">sendStatementSafely</span>(<span class="var">statement</span>, <span class="var">retries</span> - <span class="num">1</span>); }, <span class="num">2000</span>);
+      }
+    });
+  } <span class="kw">catch</span> (<span class="var">e</span>) {
+    <span class="kw">var</span> <span class="var">queue</span> = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">"failedStatements"</span>) || <span class="str">"[]"</span>);
+    <span class="var">queue</span>.<span class="fn">push</span>(<span class="var">statement</span>);
+    localStorage.<span class="fn">setItem</span>(<span class="str">"failedStatements"</span>, JSON.<span class="fn">stringify</span>(<span class="var">queue</span>));
+  }
+}`,
+   example:'Field-deployed training on unreliable networks, where losing completion data entirely is not acceptable.'},
+
+  {cat:'xapi',title:'Send an xAPI Statement on Course Exit',desc:'Reliably fire a final statement even if the learner closes the tab rather than clicking an exit button.',difficulty:'adv',
+   plain:'The beforeunload event catches tab closures and browser navigation, giving one last chance to record where the learner left off.',
+   setup:'Attach on slide 1, runs for the life of the course window.',
+   code:`window.<span class="fn">addEventListener</span>(<span class="str">"beforeunload"</span>, <span class="kw">function</span>() {
+  <span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+  <span class="kw">var</span> <span class="var">statement</span> = {
+    <span class="str">actor</span>: <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">getActor</span>(),
+    <span class="str">verb</span>: { <span class="str">id</span>: <span class="str">"http://adlnet.gov/expapi/verbs/suspended"</span> },
+    <span class="str">object</span>: { <span class="str">id</span>: window.<span class="var">location</span>.<span class="var">href</span> },
+    <span class="str">result</span>: { <span class="str">extensions</span>: {<span class="str">"https://example.com/xapi/extensions/last-slide"</span>: <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"currentSlide"</span>)} }
+  };
+  <span class="cmm">// Use sendBeacon-style synchronous send since the page is closing</span>
+  <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">sendStatement</span>(<span class="var">statement</span>);
+});`,
+   example:'Long self-paced courses where learners routinely close the tab mid-session rather than finishing in one sitting.'},
+
+  {cat:'xapi',title:'Format an xAPI Actor Object Correctly',desc:'Build a spec-compliant actor object from learner data passed in by the LMS.',difficulty:'basic',
+   plain:'A malformed actor object is one of the most common reasons statements get silently rejected by an LRS. This is the minimum valid shape.',
+   setup:'Populate name and mbox from whatever learner data your LMS passes at launch — check your LMS documentation for the exact variable names.',
+   code:`<span class="kw">function</span> <span class="fn">buildActor</span>(<span class="var">learnerName</span>, <span class="var">learnerEmail</span>) {
+  <span class="kw">return</span> {
+    <span class="str">objectType</span>: <span class="str">"Agent"</span>,
+    <span class="str">name</span>: <span class="var">learnerName</span>,
+    <span class="str">mbox</span>: <span class="str">"mailto:"</span> + <span class="var">learnerEmail</span>
+  };
+}
+
+<span class="kw">var</span> <span class="var">actor</span> = <span class="fn">buildActor</span>(<span class="str">"Jordan Smith"</span>, <span class="str">"jordan.smith@example.com"</span>);`,
+   example:'Any custom xAPI integration where the LMS does not provide a pre-built actor object via the wrapper.'},
+
+  {cat:'xapi',title:'Batch Multiple xAPI Statements into One Request',desc:'Send several statements in a single network call instead of one request each.',difficulty:'adv',
+   plain:'Firing many individual sendStatement calls in quick succession (like logging every click in a simulation) can overwhelm both the browser and the LRS. Batching reduces that to one request.',
+   setup:'Collect statements into an array during the interaction, then flush the batch at a natural pause point.',
+   code:`<span class="kw">var</span> <span class="var">statementBatch</span> = [];
+
+<span class="kw">function</span> <span class="fn">queueStatement</span>(<span class="var">statement</span>) {
+  <span class="var">statementBatch</span>.<span class="fn">push</span>(<span class="var">statement</span>);
+}
+
+<span class="kw">function</span> <span class="fn">flushBatch</span>() {
+  <span class="kw">if</span> (<span class="var">statementBatch</span>.<span class="var">length</span> === <span class="num">0</span>) <span class="kw">return</span>;
+  <span class="var">ADL</span>.<span class="var">XAPIWrapper</span>.<span class="fn">sendStatements</span>(<span class="var">statementBatch</span>);
+  <span class="var">statementBatch</span> = [];
+}`,
+   example:'A high-interaction simulation logging many small actions, where individual real-time sends would be excessive.'},
+
+  {cat:'quiz',title:'Calculate and Store a Percentage Score',desc:'Convert a raw correct-answer count into a percentage for display and pass/fail logic.',difficulty:'basic',
+   plain:'Storyline\'s built-in results slide handles this automatically for graded quizzes, but custom quiz interactions built from scratch need this calculated manually.',
+   setup:'Call after the last question is answered, with the running correct-count and total-question-count variables.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">correct</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"correctAnswers"</span>);
+<span class="kw">var</span> <span class="var">total</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"totalQuestions"</span>);
+
+<span class="kw">var</span> <span class="var">percentage</span> = Math.<span class="fn">round</span>((<span class="var">correct</span> / <span class="var">total</span>) * <span class="num">100</span>);
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"scorePercent"</span>, <span class="var">percentage</span>);`,
+   example:'Any custom-built quiz interaction that does not use Storyline\'s native graded question types.'},
+
+  {cat:'quiz',title:'Determine Pass or Fail Against a Threshold',desc:'Compare a score percentage against a configurable passing threshold.',difficulty:'basic',
+   plain:'Keeping the passing threshold as a single variable makes it easy to adjust later without hunting through multiple triggers.',
+   setup:'Set passingThreshold once near the start of the course so it is easy to find and change.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">score</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"scorePercent"</span>);
+<span class="kw">var</span> <span class="var">threshold</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"passingThreshold"</span>); <span class="cmm">// e.g. 80</span>
+
+<span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"quizPassed"</span>, <span class="var">score</span> >= <span class="var">threshold</span>);`,
+   example:'Any assessment where the passing bar might change between course versions or client requirements.'},
+
+  {cat:'quiz',title:'Randomize Question Order Each Attempt',desc:'Shuffle the order questions appear in, so repeat attempts do not simply memorize a sequence.',difficulty:'inter',
+   plain:'This uses a Fisher-Yates shuffle on an array of question identifiers, then stores the shuffled order for the quiz logic to follow.',
+   setup:'Run once when the quiz starts, before the first question loads.',
+   code:`<span class="kw">function</span> <span class="fn">shuffle</span>(<span class="var">array</span>) {
+  <span class="kw">for</span> (<span class="kw">var</span> <span class="var">i</span> = <span class="var">array</span>.<span class="var">length</span> - <span class="num">1</span>; <span class="var">i</span> > <span class="num">0</span>; <span class="var">i</span>--) {
+    <span class="kw">var</span> <span class="var">j</span> = Math.<span class="fn">floor</span>(Math.<span class="fn">random</span>() * (<span class="var">i</span> + <span class="num">1</span>));
+    <span class="kw">var</span> <span class="var">temp</span> = <span class="var">array</span>[<span class="var">i</span>]; <span class="var">array</span>[<span class="var">i</span>] = <span class="var">array</span>[<span class="var">j</span>]; <span class="var">array</span>[<span class="var">j</span>] = <span class="var">temp</span>;
+  }
+  <span class="kw">return</span> <span class="var">array</span>;
+}
+
+<span class="kw">var</span> <span class="var">questionOrder</span> = <span class="fn">shuffle</span>([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>]);
+GetPlayer().<span class="fn">SetVar</span>(<span class="str">"questionOrderJSON"</span>, JSON.<span class="fn">stringify</span>(<span class="var">questionOrder</span>));`,
+   example:'A knowledge check that gets retaken multiple times, where question order memorization would undermine the assessment.'},
+
+  {cat:'quiz',title:'Randomize Answer Choice Order',desc:'Shuffle the display order of answer options while keeping track of which is correct.',difficulty:'inter',
+   plain:'Shuffles an array of answer objects (each tagged with whether it is correct) so the correct answer is not always in the same position.',
+   setup:'Run when the question slide loads, before displaying the answer choices.',
+   code:`<span class="kw">var</span> <span class="var">answers</span> = [
+  { <span class="str">text</span>: <span class="str">"Option A text"</span>, <span class="str">correct</span>: <span class="kw">false</span> },
+  { <span class="str">text</span>: <span class="str">"Option B text"</span>, <span class="str">correct</span>: <span class="kw">true</span> },
+  { <span class="str">text</span>: <span class="str">"Option C text"</span>, <span class="str">correct</span>: <span class="kw">false</span> }
+];
+
+<span class="kw">for</span> (<span class="kw">var</span> <span class="var">i</span> = <span class="var">answers</span>.<span class="var">length</span> - <span class="num">1</span>; <span class="var">i</span> > <span class="num">0</span>; <span class="var">i</span>--) {
+  <span class="kw">var</span> <span class="var">j</span> = Math.<span class="fn">floor</span>(Math.<span class="fn">random</span>() * (<span class="var">i</span> + <span class="num">1</span>));
+  <span class="kw">var</span> <span class="var">temp</span> = <span class="var">answers</span>[<span class="var">i</span>]; <span class="var">answers</span>[<span class="var">i</span>] = <span class="var">answers</span>[<span class="var">j</span>]; <span class="var">answers</span>[<span class="var">j</span>] = <span class="var">temp</span>;
+}`,
+   example:'Multiple-choice questions where the answer position itself should not become a pattern learners notice.'},
+
+  {cat:'quiz',title:'Track Which Specific Questions Were Answered Incorrectly',desc:'Log missed question IDs for a personalized review screen at the end of the quiz.',difficulty:'inter',
+   plain:'Rather than just showing a final score, this lets you tell the learner exactly which topics to review.',
+   setup:'Call on each question\'s submit trigger, passing the question ID and whether it was correct.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="kw">function</span> <span class="fn">logIncorrect</span>(<span class="var">questionId</span>) {
+  <span class="kw">var</span> <span class="var">missed</span> = JSON.<span class="fn">parse</span>(<span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"missedQuestionsJSON"</span>) || <span class="str">"[]"</span>);
+  <span class="var">missed</span>.<span class="fn">push</span>(<span class="var">questionId</span>);
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"missedQuestionsJSON"</span>, JSON.<span class="fn">stringify</span>(<span class="var">missed</span>));
+}`,
+   example:'A results slide that says "Review these topics" and names the specific missed concepts rather than just a percentage.'},
+
+  {cat:'quiz',title:'Build a Weighted Scoring System',desc:'Give some questions more point value than others, rather than treating every question equally.',difficulty:'inter',
+   plain:'Useful when a quiz mixes easy recall questions with harder application questions that should count for more toward the final score.',
+   setup:'Assign a weight to each question, sum weighted points earned versus total possible weighted points.',
+   code:`<span class="kw">var</span> <span class="var">questions</span> = [
+  { <span class="str">id</span>: <span class="num">1</span>, <span class="str">weight</span>: <span class="num">1</span>, <span class="str">correct</span>: <span class="kw">true</span> },
+  { <span class="str">id</span>: <span class="num">2</span>, <span class="str">weight</span>: <span class="num">2</span>, <span class="str">correct</span>: <span class="kw">true</span> },
+  { <span class="str">id</span>: <span class="num">3</span>, <span class="str">weight</span>: <span class="num">3</span>, <span class="str">correct</span>: <span class="kw">false</span> }
+];
+
+<span class="kw">var</span> <span class="var">earned</span> = <span class="num">0</span>, <span class="var">possible</span> = <span class="num">0</span>;
+<span class="var">questions</span>.<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">q</span>) {
+  <span class="var">possible</span> += <span class="var">q</span>.<span class="var">weight</span>;
+  <span class="kw">if</span> (<span class="var">q</span>.<span class="var">correct</span>) <span class="var">earned</span> += <span class="var">q</span>.<span class="var">weight</span>;
+});
+
+GetPlayer().<span class="fn">SetVar</span>(<span class="str">"weightedScorePercent"</span>, Math.<span class="fn">round</span>((<span class="var">earned</span> / <span class="var">possible</span>) * <span class="num">100</span>));`,
+   example:'A certification exam where application-based scenario questions should count more than simple recall questions.'},
+
+  {cat:'quiz',title:'Prevent Retaking an Already-Passed Quiz',desc:'Check prior pass status before allowing a learner back into the quiz slides.',difficulty:'basic',
+   plain:'Some compliance programs do not want learners re-attempting a quiz they have already passed, to preserve the original assessment result.',
+   setup:'Check on the quiz intro slide, before the first question loads.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+
+<span class="kw">if</span> (<span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"quizPassed"</span>) === <span class="kw">true</span>) {
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"already-passed-notice"</span>);
+} <span class="kw">else</span> {
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"question-1"</span>);
+}`,
+   example:'A compliance quiz where the passed result should stand rather than allowing score improvement attempts.'},
+
+  {cat:'quiz',title:'Show Different Feedback Based on a Score Range',desc:'Give tiered feedback messages depending on how well the learner scored, not just pass or fail.',difficulty:'basic',
+   plain:'A learner who scored 95% and one who scored 65% both technically failed an 80%-threshold quiz differently — this gives more useful, specific feedback than a flat "try again."',
+   setup:'Call on the results slide with the final percentage.',
+   code:`<span class="kw">var</span> <span class="var">score</span> = GetPlayer().<span class="fn">GetVar</span>(<span class="str">"scorePercent"</span>);
+<span class="kw">var</span> <span class="var">message</span>;
+
+<span class="kw">if</span> (<span class="var">score</span> >= <span class="num">90</span>) {
+  <span class="var">message</span> = <span class="str">"Excellent work — you have a strong grasp of this material."</span>;
+} <span class="kw">else if</span> (<span class="var">score</span> >= <span class="num">80</span>) {
+  <span class="var">message</span> = <span class="str">"Solid pass — a quick review of the missed topics will round things out."</span>;
+} <span class="kw">else if</span> (<span class="var">score</span> >= <span class="num">60</span>) {
+  <span class="var">message</span> = <span class="str">"You are close. Revisit modules 2 and 3 before your next attempt."</span>;
+} <span class="kw">else</span> {
+  <span class="var">message</span> = <span class="str">"Let us go back through the full course before trying again."</span>;
+}
+
+GetPlayer().<span class="fn">SetVar</span>(<span class="str">"resultsFeedback"</span>, <span class="var">message</span>);`,
+   example:'A results screen that motivates rather than just reporting pass/fail with no context.'},
+
+  {cat:'quiz',title:'Limit the Number of Quiz Attempts',desc:'Cap how many times a learner can retake a quiz before locking further attempts.',difficulty:'inter',
+   plain:'After a set number of failed attempts, routes the learner to a different path — often a "contact your manager" or "schedule instructor review" slide.',
+   setup:'Increment attemptCount on each quiz start, check it before allowing a new attempt.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">attempts</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"attemptCount"</span>);
+<span class="kw">var</span> <span class="var">maxAttempts</span> = <span class="num">3</span>;
+
+<span class="kw">if</span> (<span class="var">attempts</span> >= <span class="var">maxAttempts</span>) {
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"attempts-exhausted"</span>);
+} <span class="kw">else</span> {
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"attemptCount"</span>, <span class="var">attempts</span> + <span class="num">1</span>);
+  <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"question-1"</span>);
+}`,
+   example:'A certification exam with a policy of three attempts before requiring instructor-led remediation.'},
+
+  {cat:'quiz',title:'Calculate Remaining Time in a Timed Quiz',desc:'Run a countdown for a timed assessment and auto-submit when time expires.',difficulty:'adv',
+   plain:'Tracks elapsed time against a limit, updates a display variable each second, and force-submits the quiz at zero rather than leaving it open indefinitely.',
+   setup:'Start the interval on the quiz\'s first slide. Clear it in the auto-submit function to avoid it continuing to run afterward.',
+   code:`<span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+<span class="kw">var</span> <span class="var">timeLimitSeconds</span> = <span class="num">600</span>; <span class="cmm">// 10 minutes</span>
+<span class="kw">var</span> <span class="var">remaining</span> = <span class="var">timeLimitSeconds</span>;
+
+<span class="kw">var</span> <span class="var">timer</span> = setInterval(<span class="kw">function</span>() {
+  <span class="var">remaining</span>--;
+  <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"timeRemaining"</span>, <span class="var">remaining</span>);
+
+  <span class="kw">if</span> (<span class="var">remaining</span> <= <span class="num">0</span>) {
+    clearInterval(<span class="var">timer</span>);
+    <span class="var">player</span>.<span class="fn">SetVar</span>(<span class="str">"timeExpired"</span>, <span class="kw">true</span>);
+    <span class="var">player</span>.<span class="fn">GotoSlide</span>(<span class="str">"results"</span>);
+  }
+}, <span class="num">1000</span>);`,
+   example:'A proctored-style timed exam where the assessment must submit automatically at the time limit.'},
+
+  {cat:'accessibility',title:'Announce Timer Warnings to Screen Readers',desc:'Alert screen reader users when a timed activity is running low on time, since they cannot see a visual countdown.',difficulty:'inter',
+   plain:'A visual countdown bar is invisible to screen reader users. This announces specific time thresholds through an ARIA live region instead.',
+   setup:'Requires a visually-hidden live region element already present on the slide (see the Add ARIA Live Region Announcement snippet). Call at each warning threshold.',
+   code:`<span class="kw">function</span> <span class="fn">announceTimeWarning</span>(<span class="var">secondsRemaining</span>) {
+  <span class="kw">var</span> <span class="var">region</span> = document.<span class="fn">getElementById</span>(<span class="str">"sr-announcer"</span>);
+  <span class="kw">if</span> (<span class="var">region</span>) {
+    <span class="var">region</span>.<span class="var">textContent</span> = <span class="var">secondsRemaining</span> + <span class="str">" seconds remaining."</span>;
+  }
+}
+
+<span class="cmm">// Call at 60, 30, and 10 seconds remaining in your timer logic</span>
+<span class="fn">announceTimeWarning</span>(<span class="num">30</span>);`,
+   example:'A timed assessment that must remain usable for screen reader users, not just sighted learners.'},
+
+  {cat:'accessibility',title:'Generate Descriptive Alt Text Dynamically',desc:'Set meaningful alt text on an image based on its current state, when the same object shows different content.',difficulty:'inter',
+   plain:'A single image placeholder that swaps between several states (like a chart that updates) needs its alt text updated to match, or screen reader users hear a description that no longer matches what is shown.',
+   setup:'Call whenever the image source or state changes, alongside the visual update trigger.',
+   code:`<span class="kw">function</span> <span class="fn">updateImageAlt</span>(<span class="var">imageId</span>, <span class="var">newDescription</span>) {
+  <span class="kw">var</span> <span class="var">img</span> = document.<span class="fn">querySelector</span>(<span class="str">'[data-acc-text="'</span> + <span class="var">imageId</span> + <span class="str">'"] img'</span>);
+  <span class="kw">if</span> (<span class="var">img</span>) {
+    <span class="var">img</span>.<span class="fn">setAttribute</span>(<span class="str">"alt"</span>, <span class="var">newDescription</span>);
+  }
+}
+
+<span class="fn">updateImageAlt</span>(<span class="str">"resultsChart"</span>, <span class="str">"Bar chart showing 85 percent completion rate, up from 60 percent last quarter"</span>);`,
+   example:'A data visualization or progress chart that updates in place rather than navigating to a new slide.'},
+
+  {cat:'accessibility',title:'Add a Skip-to-Content Link for Keyboard Users',desc:'Let keyboard users bypass repeated navigation elements and jump straight to the main slide content.',difficulty:'inter',
+   plain:'Without this, a keyboard user has to tab through the entire player chrome (menu, previous, next, volume) on every single slide before reaching the actual content.',
+   setup:'Add once on slide 1, since it targets the player frame which persists across slides.',
+   code:`<span class="kw">var</span> <span class="var">skipLink</span> = document.<span class="fn">createElement</span>(<span class="str">"a"</span>);
+<span class="var">skipLink</span>.<span class="var">href</span> = <span class="str">"#slide-content"</span>;
+<span class="var">skipLink</span>.<span class="var">textContent</span> = <span class="str">"Skip to slide content"</span>;
+<span class="var">skipLink</span>.<span class="var">className</span> = <span class="str">"skip-link"</span>;
+<span class="var">skipLink</span>.<span class="var">style</span>.<span class="var">cssText</span> = <span class="str">"position:absolute;left:-9999px;"</span>;
+<span class="var">skipLink</span>.<span class="fn">addEventListener</span>(<span class="str">"focus"</span>, <span class="kw">function</span>() { <span class="kw">this</span>.<span class="var">style</span>.<span class="var">cssText</span> = <span class="str">"position:fixed;top:0;left:0;z-index:9999;background:#fff;padding:1rem;"</span>; });
+<span class="var">skipLink</span>.<span class="fn">addEventListener</span>(<span class="str">"blur"</span>, <span class="kw">function</span>() { <span class="kw">this</span>.<span class="var">style</span>.<span class="var">cssText</span> = <span class="str">"position:absolute;left:-9999px;"</span>; });
+document.<span class="var">body</span>.<span class="fn">insertBefore</span>(<span class="var">skipLink</span>, document.<span class="var">body</span>.<span class="var">firstChild</span>);`,
+   example:'Any long course with repeated player navigation, especially ones with many slides in a single scene.'},
+
+  {cat:'accessibility',title:'Respect the Learner\'s Reduced-Motion Preference',desc:'Check the operating system-level reduced-motion setting and skip or simplify animations accordingly.',difficulty:'inter',
+   plain:'Some learners experience genuine discomfort or vestibular symptoms from motion effects. Modern operating systems expose a setting for this that web content can detect and honor.',
+   setup:'Check once on slide load, store the result, and branch animation-heavy triggers based on it.',
+   code:`<span class="kw">var</span> <span class="var">prefersReducedMotion</span> = window.<span class="fn">matchMedia</span>(<span class="str">"(prefers-reduced-motion: reduce)"</span>).<span class="var">matches</span>;
+
+GetPlayer().<span class="fn">SetVar</span>(<span class="str">"reduceMotion"</span>, <span class="var">prefersReducedMotion</span>);
+
+<span class="cmm">// Pair with a Storyline trigger: "If reduceMotion is true, jump straight to end state"</span>
+<span class="cmm">// instead of playing the full animated sequence</span>`,
+   example:'Courses with heavy use of motion paths, zoom transitions, or the confetti celebration effect.'},
+
+  {cat:'accessibility',title:'Make a Custom Drag-and-Drop Interaction Keyboard Accessible',desc:'Provide an equivalent keyboard-only path through a drag-and-drop interaction for learners who cannot use a mouse.',difficulty:'adv',
+   plain:'Native drag-and-drop is unusable without a mouse or touch. This adds an alternate "select then place" pattern using only Enter and arrow keys.',
+   setup:'Add keydown listeners to each draggable item, tracking a "selected" state and a target list to place it into.',
+   code:`<span class="kw">var</span> <span class="var">selectedItem</span> = <span class="kw">null</span>;
+
+document.<span class="fn">querySelectorAll</span>(<span class="str">".drag-item"</span>).<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">item</span>) {
+  <span class="var">item</span>.<span class="fn">setAttribute</span>(<span class="str">"tabindex"</span>, <span class="str">"0"</span>);
+  <span class="var">item</span>.<span class="fn">addEventListener</span>(<span class="str">"keydown"</span>, <span class="kw">function</span>(<span class="var">e</span>) {
+    <span class="kw">if</span> (<span class="var">e</span>.<span class="var">key</span> === <span class="str">"Enter"</span> || <span class="var">e</span>.<span class="var">key</span> === <span class="str">" "</span>) {
+      <span class="var">selectedItem</span> = <span class="var">item</span>;
+      <span class="var">item</span>.<span class="fn">setAttribute</span>(<span class="str">"aria-grabbed"</span>, <span class="str">"true"</span>);
+    }
+  });
+});
+
+document.<span class="fn">querySelectorAll</span>(<span class="str">".drop-target"</span>).<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">target</span>) {
+  <span class="var">target</span>.<span class="fn">setAttribute</span>(<span class="str">"tabindex"</span>, <span class="str">"0"</span>);
+  <span class="var">target</span>.<span class="fn">addEventListener</span>(<span class="str">"keydown"</span>, <span class="kw">function</span>(<span class="var">e</span>) {
+    <span class="kw">if</span> ((<span class="var">e</span>.<span class="var">key</span> === <span class="str">"Enter"</span> || <span class="var">e</span>.<span class="var">key</span> === <span class="str">" "</span>) && <span class="var">selectedItem</span>) {
+      <span class="var">target</span>.<span class="fn">appendChild</span>(<span class="var">selectedItem</span>);
+      <span class="var">selectedItem</span>.<span class="fn">setAttribute</span>(<span class="str">"aria-grabbed"</span>, <span class="str">"false"</span>);
+      <span class="var">selectedItem</span> = <span class="kw">null</span>;
+    }
+  });
+});`,
+   example:'A drag-and-drop sorting or matching activity in a course that must meet WCAG 2.1 AA operability requirements.'},
+
+  {cat:'accessibility',title:'Add Visible Focus Indicators to Custom Elements',desc:'Ensure custom-styled buttons and clickable objects show a clear focus ring for keyboard navigation.',difficulty:'basic',
+   plain:'Storyline\'s default states sometimes suppress the browser\'s native focus outline for visual polish, which breaks keyboard navigability. This restores a clear, visible indicator.',
+   setup:'Add once on slide 1 as global CSS, or per-slide if only specific objects need it.',
+   code:`<span class="kw">var</span> <span class="var">style</span> = document.<span class="fn">createElement</span>(<span class="str">"style"</span>);
+<span class="var">style</span>.<span class="var">textContent</span> = <span class="str">".acc-hotspot:focus-visible, button:focus-visible { outline: 3px solid #2f6fed !important; outline-offset: 2px !important; }"</span>;
+document.<span class="var">head</span>.<span class="fn">appendChild</span>(<span class="var">style</span>);`,
+   example:'Any course where custom button states visually hide the default browser focus outline.'},
+
+  {cat:'accessibility',title:'Announce Quiz Feedback to Screen Readers',desc:'Ensure correct/incorrect feedback is read aloud immediately, not just shown visually.',difficulty:'inter',
+   plain:'Visual feedback (a green checkmark, a red X) conveys nothing to a screen reader user unless it is also pushed through a live region.',
+   setup:'Call immediately after a question is submitted, before or alongside the visual feedback trigger.',
+   code:`<span class="kw">function</span> <span class="fn">announceFeedback</span>(<span class="var">isCorrect</span>, <span class="var">explanation</span>) {
+  <span class="kw">var</span> <span class="var">region</span> = document.<span class="fn">getElementById</span>(<span class="str">"sr-announcer"</span>);
+  <span class="kw">if</span> (<span class="var">region</span>) {
+    <span class="var">region</span>.<span class="var">textContent</span> = (<span class="var">isCorrect</span> ? <span class="str">"Correct. "</span> : <span class="str">"Incorrect. "</span>) + <span class="var">explanation</span>;
+  }
+}
+
+<span class="fn">announceFeedback</span>(<span class="kw">false</span>, <span class="str">"The correct answer is B, because the policy requires manager approval above $9,500."</span>);`,
+   example:'Any graded question where the explanation text matters as much as the correct/incorrect state itself.'},
+
+  {cat:'accessibility',title:'Set the Language Attribute for Multi-Language Content',desc:'Update the page language attribute to match the currently displayed language variant.',difficulty:'basic',
+   plain:'Screen readers use the lang attribute to choose pronunciation rules. A course that switches languages without updating this will be read with the wrong accent and pronunciation.',
+   setup:'Call whenever a language-switch trigger fires, using the correct ISO language code.',
+   code:`<span class="kw">function</span> <span class="fn">setPageLanguage</span>(<span class="var">langCode</span>) {
+  document.documentElement.<span class="fn">setAttribute</span>(<span class="str">"lang"</span>, <span class="var">langCode</span>);
+}
+
+<span class="fn">setPageLanguage</span>(<span class="str">"ar"</span>); <span class="cmm">// Arabic</span>
+<span class="fn">setPageLanguage</span>(<span class="str">"es"</span>); <span class="cmm">// Spanish</span>`,
+   example:'A course built with a language-selector menu, offering the same content in multiple languages including Arabic RTL.'},
+
+  {cat:'accessibility',title:'Check Color Contrast Ratio Programmatically',desc:'Calculate the WCAG contrast ratio between two colors at runtime, useful for dynamically-generated content.',difficulty:'adv',
+   plain:'For content where colors are set dynamically (like a data visualization with variable colors), this checks compliance on the fly rather than trusting a fixed design.',
+   setup:'Pass in two RGB color arrays. Returns the contrast ratio — compare against 4.5 for normal text or 3.0 for large text/UI components.',
+   code:`<span class="kw">function</span> <span class="fn">getLuminance</span>(<span class="var">rgb</span>) {
+  <span class="kw">var</span> <span class="var">a</span> = <span class="var">rgb</span>.<span class="fn">map</span>(<span class="kw">function</span>(<span class="var">v</span>) {
+    <span class="var">v</span> /= <span class="num">255</span>;
+    <span class="kw">return</span> <span class="var">v</span> <= <span class="num">0.03928</span> ? <span class="var">v</span> / <span class="num">12.92</span> : Math.<span class="fn">pow</span>((<span class="var">v</span> + <span class="num">0.055</span>) / <span class="num">1.055</span>, <span class="num">2.4</span>);
+  });
+  <span class="kw">return</span> <span class="num">0.2126</span> * <span class="var">a</span>[<span class="num">0</span>] + <span class="num">0.7152</span> * <span class="var">a</span>[<span class="num">1</span>] + <span class="num">0.0722</span> * <span class="var">a</span>[<span class="num">2</span>];
+}
+
+<span class="kw">function</span> <span class="fn">contrastRatio</span>(<span class="var">rgb1</span>, <span class="var">rgb2</span>) {
+  <span class="kw">var</span> <span class="var">l1</span> = <span class="fn">getLuminance</span>(<span class="var">rgb1</span>), <span class="var">l2</span> = <span class="fn">getLuminance</span>(<span class="var">rgb2</span>);
+  <span class="kw">var</span> <span class="var">lighter</span> = Math.<span class="fn">max</span>(<span class="var">l1</span>, <span class="var">l2</span>), <span class="var">darker</span> = Math.<span class="fn">min</span>(<span class="var">l1</span>, <span class="var">l2</span>);
+  <span class="kw">return</span> (<span class="var">lighter</span> + <span class="num">0.05</span>) / (<span class="var">darker</span> + <span class="num">0.05</span>);
+}`,
+   example:'A course-building tool or dynamic template that needs to self-validate contrast before rendering text.'},
+
+  {cat:'effects',title:'Pulse an Object to Draw Attention',desc:'Add a repeating gentle pulse animation to highlight an object without needing a Storyline animation asset.',difficulty:'basic',
+   plain:'Useful for drawing the eye to a specific button or hotspot the learner might otherwise miss, especially on a busy slide.',
+   setup:'Target the object by its accessibility text name (set in the Storyline object properties panel), which becomes a data attribute in the published output.',
+   code:`<span class="kw">var</span> <span class="var">style</span> = document.<span class="fn">createElement</span>(<span class="str">"style"</span>);
+<span class="var">style</span>.<span class="var">textContent</span> = <span class="str">"@keyframes gentlePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } } "</span> +
+  <span class="str">'[data-acc-text="pulseTarget"] { animation: gentlePulse 1.6s ease-in-out infinite; }'</span>;
+document.<span class="var">head</span>.<span class="fn">appendChild</span>(<span class="var">style</span>);`,
+   example:'A "Click to begin" button on a slide with several other static elements competing for attention.'},
+
+  {cat:'effects',title:'Typewriter Text Reveal Effect',desc:'Reveal text one character at a time, like it is being typed live, rather than appearing all at once.',difficulty:'inter',
+   plain:'A common device for narrator-style text or a simulated chat message, adding a sense of pacing that a plain fade-in does not.',
+   setup:'Target a text object\'s content and replace it progressively. Store the full text first, then clear and rebuild it.',
+   code:`<span class="kw">function</span> <span class="fn">typewriterEffect</span>(<span class="var">elementSelector</span>, <span class="var">fullText</span>, <span class="var">speedMs</span>) {
+  <span class="kw">var</span> <span class="var">el</span> = document.<span class="fn">querySelector</span>(<span class="var">elementSelector</span>);
+  <span class="kw">if</span> (!<span class="var">el</span>) <span class="kw">return</span>;
+  <span class="var">el</span>.<span class="var">textContent</span> = <span class="str">""</span>;
+  <span class="kw">var</span> <span class="var">i</span> = <span class="num">0</span>;
+  <span class="kw">var</span> <span class="var">timer</span> = setInterval(<span class="kw">function</span>() {
+    <span class="var">el</span>.<span class="var">textContent</span> += <span class="var">fullText</span>.<span class="fn">charAt</span>(<span class="var">i</span>);
+    <span class="var">i</span>++;
+    <span class="kw">if</span> (<span class="var">i</span> >= <span class="var">fullText</span>.<span class="var">length</span>) clearInterval(<span class="var">timer</span>);
+  }, <span class="var">speedMs</span>);
+}
+
+<span class="fn">typewriterEffect</span>(<span class="str">'[data-acc-text="narratorText"] div'</span>, <span class="str">"Let us walk through what happened during the incident."</span>, <span class="num">35</span>);`,
+   example:'A simulated text-message conversation or a narrator introduction with a deliberate, paced reveal.'},
+
+  {cat:'effects',title:'Smoothly Animate a Number Counting Up',desc:'Animate a number counting from zero to its final value rather than appearing instantly.',difficulty:'inter',
+   plain:'Makes statistics and scores feel more dynamic and draws attention to the final number, a common pattern on results and dashboard-style slides.',
+   setup:'Target a text object that will hold the number, call with the target value and duration.',
+   code:`<span class="kw">function</span> <span class="fn">countUpTo</span>(<span class="var">elementSelector</span>, <span class="var">targetValue</span>, <span class="var">durationMs</span>) {
+  <span class="kw">var</span> <span class="var">el</span> = document.<span class="fn">querySelector</span>(<span class="var">elementSelector</span>);
+  <span class="kw">if</span> (!<span class="var">el</span>) <span class="kw">return</span>;
+  <span class="kw">var</span> <span class="var">startTime</span> = <span class="kw">null</span>;
+
+  <span class="kw">function</span> <span class="fn">step</span>(<span class="var">timestamp</span>) {
+    <span class="kw">if</span> (!<span class="var">startTime</span>) <span class="var">startTime</span> = <span class="var">timestamp</span>;
+    <span class="kw">var</span> <span class="var">progress</span> = Math.<span class="fn">min</span>((<span class="var">timestamp</span> - <span class="var">startTime</span>) / <span class="var">durationMs</span>, <span class="num">1</span>);
+    <span class="var">el</span>.<span class="var">textContent</span> = Math.<span class="fn">round</span>(<span class="var">progress</span> * <span class="var">targetValue</span>);
+    <span class="kw">if</span> (<span class="var">progress</span> < <span class="num">1</span>) requestAnimationFrame(<span class="fn">step</span>);
+  }
+  requestAnimationFrame(<span class="fn">step</span>);
+}
+
+<span class="fn">countUpTo</span>(<span class="str">'[data-acc-text="scoreDisplay"] div'</span>, <span class="num">87</span>, <span class="num">1200</span>);`,
+   example:'A results slide revealing a final score percentage, or a stats slide showing years of experience.'},
+
+  {cat:'effects',title:'Crossfade Between Two Images',desc:'Smoothly fade from one image to another instead of an abrupt swap.',difficulty:'inter',
+   plain:'A cleaner alternative to Storyline\'s state changes for image swaps, giving precise control over fade timing.',
+   setup:'Requires both images stacked in the same position, with the "after" image initially at opacity 0.',
+   code:`<span class="kw">function</span> <span class="fn">crossfade</span>(<span class="var">fromSelector</span>, <span class="var">toSelector</span>, <span class="var">durationMs</span>) {
+  <span class="kw">var</span> <span class="var">fromEl</span> = document.<span class="fn">querySelector</span>(<span class="var">fromSelector</span>);
+  <span class="kw">var</span> <span class="var">toEl</span> = document.<span class="fn">querySelector</span>(<span class="var">toSelector</span>);
+  <span class="kw">if</span> (!<span class="var">fromEl</span> || !<span class="var">toEl</span>) <span class="kw">return</span>;
+
+  <span class="var">fromEl</span>.<span class="var">style</span>.<span class="var">transition</span> = <span class="var">toEl</span>.<span class="var">style</span>.<span class="var">transition</span> = <span class="str">"opacity "</span> + <span class="var">durationMs</span> + <span class="str">"ms ease"</span>;
+  <span class="var">fromEl</span>.<span class="var">style</span>.<span class="var">opacity</span> = <span class="str">"0"</span>;
+  <span class="var">toEl</span>.<span class="var">style</span>.<span class="var">opacity</span> = <span class="str">"1"</span>;
+}
+
+<span class="fn">crossfade</span>(<span class="str">'[data-acc-text="beforePhoto"]'</span>, <span class="str">'[data-acc-text="afterPhoto"]'</span>, <span class="num">800</span>);`,
+   example:'Before-and-after comparisons, or transitioning between two states of an equipment diagram.'},
+
+  {cat:'effects',title:'Shake Effect for Incorrect Answers',desc:'Add a brief horizontal shake to give immediate physical feedback when an answer is wrong.',difficulty:'basic',
+   plain:'A well-known, widely-recognized micro-interaction pattern from form validation, adapted for quiz feedback. Use sparingly — it should not run on every minor interaction.',
+   setup:'Trigger on an incorrect-answer selection, targeting the answer choice that was clicked.',
+   code:`<span class="kw">var</span> <span class="var">style</span> = document.<span class="fn">createElement</span>(<span class="str">"style"</span>);
+<span class="var">style</span>.<span class="var">textContent</span> = <span class="str">"@keyframes shakeX { 10%,90% { transform: translateX(-2px); } 20%,80% { transform: translateX(4px); } 30%,50%,70% { transform: translateX(-8px); } 40%,60% { transform: translateX(8px); } } "</span> +
+  <span class="str">".shake-incorrect { animation: shakeX 0.5s cubic-bezier(.36,.07,.19,.97) both; }"</span>;
+document.<span class="var">head</span>.<span class="fn">appendChild</span>(<span class="var">style</span>);
+
+<span class="kw">function</span> <span class="fn">shakeElement</span>(<span class="var">selector</span>) {
+  <span class="kw">var</span> <span class="var">el</span> = document.<span class="fn">querySelector</span>(<span class="var">selector</span>);
+  <span class="kw">if</span> (!<span class="var">el</span>) <span class="kw">return</span>;
+  <span class="var">el</span>.<span class="var">classList</span>.<span class="fn">add</span>(<span class="str">"shake-incorrect"</span>);
+  setTimeout(<span class="kw">function</span>() { <span class="var">el</span>.<span class="var">classList</span>.<span class="fn">remove</span>(<span class="str">"shake-incorrect"</span>); }, <span class="num">500</span>);
+}`,
+   example:'A quiz answer button that shakes briefly when clicked incorrectly, reinforcing the feedback without a jarring sound.'},
+
+  {cat:'effects',title:'Reveal an Element on Scroll Into View',desc:'Fade or slide an element in only when it scrolls into the visible viewport, for long scrolling slides.',difficulty:'inter',
+   plain:'Uses the Intersection Observer API rather than a scroll event listener, which is much more efficient and does not run on every pixel of scroll.',
+   setup:'Useful specifically for Storyline\'s scrolling panel feature, where content extends beyond the visible slide area.',
+   code:`<span class="kw">var</span> <span class="var">observer</span> = <span class="kw">new</span> IntersectionObserver(<span class="kw">function</span>(<span class="var">entries</span>) {
+  <span class="var">entries</span>.<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">entry</span>) {
+    <span class="kw">if</span> (<span class="var">entry</span>.<span class="var">isIntersecting</span>) {
+      <span class="var">entry</span>.<span class="var">target</span>.<span class="var">style</span>.<span class="var">opacity</span> = <span class="str">"1"</span>;
+      <span class="var">entry</span>.<span class="var">target</span>.<span class="var">style</span>.<span class="var">transform</span> = <span class="str">"translateY(0)"</span>;
+    }
+  });
+}, { <span class="str">threshold</span>: <span class="num">0.3</span> });
+
+document.<span class="fn">querySelectorAll</span>(<span class="str">".scroll-reveal"</span>).<span class="fn">forEach</span>(<span class="kw">function</span>(<span class="var">el</span>) {
+  <span class="var">el</span>.<span class="var">style</span>.<span class="var">cssText</span> = <span class="str">"opacity:0;transform:translateY(20px);transition:all .5s ease;"</span>;
+  <span class="var">observer</span>.<span class="fn">observe</span>(<span class="var">el</span>);
+});`,
+   example:'A long scrolling panel slide covering a detailed policy or process, where content reveals as the learner reads down.'},
+
+  {cat:'lms',title:'Save Bookmark Data to SCORM Suspend Data',desc:'Store the learner\'s exact position so they resume where they left off on their next login.',difficulty:'adv',
+   plain:'SCORM\'s suspend_data field is a plain string with a size limit (4KB in SCORM 1.2), so anything beyond a slide ID needs to be compact — usually JSON.',
+   setup:'Call periodically, such as on every slide change, so the bookmark stays current even if the learner closes the tab unexpectedly.',
+   code:`<span class="kw">function</span> <span class="fn">saveBookmark</span>(<span class="var">slideId</span>, <span class="var">extraData</span>) {
+  <span class="kw">var</span> <span class="var">data</span> = JSON.<span class="fn">stringify</span>({ <span class="str">slide</span>: <span class="var">slideId</span>, <span class="str">extra</span>: <span class="var">extraData</span> });
+  <span class="kw">if</span> (<span class="kw">typeof</span> SetSuspendData === <span class="str">"function"</span>) {
+    <span class="fn">SetSuspendData</span>(<span class="var">data</span>); <span class="cmm">// Storyline SCORM API helper</span>
+  }
+}
+
+<span class="fn">saveBookmark</span>(<span class="str">"3.4"</span>, { <span class="str">quizScore</span>: <span class="num">85</span> });`,
+   example:'A long self-paced course where learners routinely leave and return across multiple sessions.'},
+
+  {cat:'lms',title:'Resume from Saved SCORM Suspend Data',desc:'Read back previously saved bookmark data and return the learner to their last position.',difficulty:'adv',
+   plain:'Pairs directly with the save-bookmark snippet — parses the same JSON structure back out on course launch.',
+   setup:'Run once on slide 1\'s timeline start, before any other navigation logic executes.',
+   code:`<span class="kw">function</span> <span class="fn">resumeFromBookmark</span>() {
+  <span class="kw">if</span> (<span class="kw">typeof</span> GetSuspendData !== <span class="str">"function"</span>) <span class="kw">return</span>;
+  <span class="kw">var</span> <span class="var">raw</span> = <span class="fn">GetSuspendData</span>();
+  <span class="kw">if</span> (!<span class="var">raw</span>) <span class="kw">return</span>;
+
+  <span class="kw">try</span> {
+    <span class="kw">var</span> <span class="var">data</span> = JSON.<span class="fn">parse</span>(<span class="var">raw</span>);
+    GetPlayer().<span class="fn">GotoSlide</span>(<span class="var">data</span>.<span class="var">slide</span>);
+  } <span class="kw">catch</span> (<span class="var">e</span>) {
+    <span class="cmm">// Corrupted or legacy suspend data — start from the beginning instead</span>
+  }
+}`,
+   example:'A course that should pick up exactly where a learner left off, rather than restarting from slide one.'},
+
+  {cat:'lms',title:'Report a Numeric Score to the LMS',desc:'Send a SCORM-compliant score value, handling both SCORM 1.2 and 2004 field name differences.',difficulty:'inter',
+   plain:'SCORM 1.2 and SCORM 2004 use slightly different data model field names for score. Checking which is active avoids silently failing to record a score in one of the two.',
+   setup:'Call once the final score is calculated, typically on the results slide.',
+   code:`<span class="kw">function</span> <span class="fn">reportScore</span>(<span class="var">percentScore</span>) {
+  <span class="kw">if</span> (<span class="kw">typeof</span> SetScore === <span class="str">"function"</span>) {
+    <span class="fn">SetScore</span>(<span class="var">percentScore</span>, <span class="num">100</span>, <span class="num">0</span>); <span class="cmm">// Storyline handles the 1.2 / 2004 difference internally</span>
+  }
+}
+
+<span class="fn">reportScore</span>(<span class="num">87</span>);`,
+   example:'Any graded course where the LMS gradebook needs to reflect the actual quiz percentage, not just pass/fail.'},
+
+  {cat:'lms',title:'Detect Whether the LMS Uses SCORM 1.2 or 2004',desc:'Check which SCORM version the current LMS session is using, for version-specific logic.',difficulty:'inter',
+   plain:'Occasionally useful when a specific LMS quirk only affects one SCORM version, and the course needs to branch its tracking calls accordingly.',
+   setup:'Check once on slide 1, store the result for reference elsewhere.',
+   code:`<span class="kw">function</span> <span class="fn">getScormVersion</span>() {
+  <span class="kw">if</span> (window.<span class="var">API</span>) <span class="kw">return</span> <span class="str">"1.2"</span>;
+  <span class="kw">if</span> (window.<span class="var">API_1484_11</span>) <span class="kw">return</span> <span class="str">"2004"</span>;
+  <span class="kw">return</span> <span class="str">"none"</span>;
+}
+
+GetPlayer().<span class="fn">SetVar</span>(<span class="str">"scormVersion"</span>, <span class="fn">getScormVersion</span>());`,
+   example:'A course library deployed across multiple client LMSs running different SCORM standards.'},
+
+  {cat:'lms',title:'Handle an LMS Session Timeout Gracefully',desc:'Detect when the LMS connection has dropped and warn the learner before their progress is lost.',difficulty:'adv',
+   plain:'Some LMS sessions expire after a period of inactivity. Silently losing the connection means the learner\'s final results never get recorded, with no indication anything went wrong.',
+   setup:'Run periodically in the background. Adjust the check to match whatever connection-test call is safe to make against your specific LMS API.',
+   code:`<span class="kw">var</span> <span class="var">sessionCheckInterval</span> = setInterval(<span class="kw">function</span>() {
+  <span class="kw">var</span> <span class="var">connected</span> = window.<span class="var">API</span> || window.<span class="var">API_1484_11</span>;
+  <span class="kw">if</span> (!<span class="var">connected</span>) {
+    GetPlayer().<span class="fn">SetVar</span>(<span class="str">"lmsConnectionLost"</span>, <span class="kw">true</span>);
+    clearInterval(<span class="var">sessionCheckInterval</span>);
+  }
+}, <span class="num">60000</span>);`,
+   example:'A long course accessed over an unreliable connection, where silent data loss would be especially costly.'},
+
+  {cat:'lms',title:'Send the Correct SCORM Exit Status',desc:'Set the exit value correctly depending on whether the learner finished or left partway through.',difficulty:'adv',
+   plain:'Setting exit status incorrectly is a common cause of learners being marked complete for merely opening a course, or marked incomplete despite finishing.',
+   setup:'Call on the beforeunload event, checking the actual completion state at that moment.',
+   code:`window.<span class="fn">addEventListener</span>(<span class="str">"beforeunload"</span>, <span class="kw">function</span>() {
+  <span class="kw">var</span> <span class="var">player</span> = GetPlayer();
+  <span class="kw">var</span> <span class="var">completed</span> = <span class="var">player</span>.<span class="fn">GetVar</span>(<span class="str">"courseCompleted"</span>);
+
+  <span class="kw">if</span> (<span class="kw">typeof</span> SetExitType === <span class="str">"function"</span>) {
+    <span class="fn">SetExitType</span>(<span class="var">completed</span> ? <span class="str">"normal"</span> : <span class="str">"suspend"</span>);
+  }
+});`,
+   example:'Ensuring a learner who closes the tab mid-course is correctly marked incomplete rather than complete, or vice versa.'},
+
+  {cat:'lms',title:'Check Whether the Course Is Running Inside an LMS or Standalone',desc:'Detect if the course was launched from an LMS versus opened directly, to adjust tracking calls accordingly.',difficulty:'basic',
+   plain:'Useful during development and review, when a course is often opened directly in a browser rather than through the actual LMS — tracking calls that assume an LMS connection would otherwise throw errors.',
+   setup:'Check once on slide 1, and guard all tracking-related calls behind this check.',
+   code:`<span class="kw">function</span> <span class="fn">isRunningInLMS</span>() {
+  <span class="kw">return</span> !!(window.<span class="var">API</span> || window.<span class="var">API_1484_11</span> || window.<span class="var">parent</span>.<span class="var">API</span> || window.<span class="var">parent</span>.<span class="var">API_1484_11</span>);
+}
+
+<span class="kw">if</span> (<span class="fn">isRunningInLMS</span>()) {
+  <span class="cmm">// send real tracking calls</span>
+} <span class="kw">else</span> {
+  console.<span class="fn">log</span>(<span class="str">"Standalone preview mode — LMS calls skipped."</span>);
+}`,
+   example:'Development and stakeholder review builds, where the course is shared as a standalone link rather than through the LMS.'},
+
+  {cat:'utilities',title:'Debounce a Frequently-Firing Function',desc:'Limit how often a function can run when triggered by rapid, repeated events like resizing or typing.',difficulty:'inter',
+   plain:'Without debouncing, an event that fires dozens of times per second (like a window resize) runs your full function every single time, which can cause visible lag.',
+   setup:'Wrap any function that reacts to rapid-fire events with this helper before attaching it as a listener.',
+   code:`<span class="kw">function</span> <span class="fn">debounce</span>(<span class="var">fn</span>, <span class="var">waitMs</span>) {
+  <span class="kw">var</span> <span class="var">timer</span>;
+  <span class="kw">return</span> <span class="kw">function</span>() {
+    <span class="kw">var</span> <span class="var">args</span> = arguments;
+    clearTimeout(<span class="var">timer</span>);
+    <span class="var">timer</span> = setTimeout(<span class="kw">function</span>() { <span class="var">fn</span>.<span class="fn">apply</span>(<span class="kw">null</span>, <span class="var">args</span>); }, <span class="var">waitMs</span>);
+  };
+}
+
+<span class="kw">var</span> <span class="var">debouncedResize</span> = <span class="fn">debounce</span>(<span class="kw">function</span>() {
+  console.<span class="fn">log</span>(<span class="str">"Window resized, now settled."</span>);
+}, <span class="num">250</span>);
+window.<span class="fn">addEventListener</span>(<span class="str">"resize"</span>, <span class="var">debouncedResize</span>);`,
+   example:'A custom responsive layout adjustment that should only recalculate after the learner finishes resizing, not during every pixel of movement.'},
+
+  {cat:'utilities',title:'Get Browser and Operating System Information',desc:'Detect the learner\'s browser and OS for support diagnostics or conditional feature use.',difficulty:'basic',
+   plain:'Useful when a specific browser has a known quirk that needs a workaround, or for logging environment details alongside a support request.',
+   setup:'Run once on slide 1, store results in variables if the course needs to branch behavior.',
+   code:`<span class="kw">function</span> <span class="fn">getBrowserInfo</span>() {
+  <span class="kw">var</span> <span class="var">ua</span> = navigator.<span class="var">userAgent</span>;
+  <span class="kw">var</span> <span class="var">browser</span> = <span class="str">"Unknown"</span>;
+  <span class="kw">if</span> (<span class="var">ua</span>.<span class="fn">indexOf</span>(<span class="str">"Chrome"</span>) > -<span class="num">1</span>) <span class="var">browser</span> = <span class="str">"Chrome"</span>;
+  <span class="kw">else if</span> (<span class="var">ua</span>.<span class="fn">indexOf</span>(<span class="str">"Safari"</span>) > -<span class="num">1</span>) <span class="var">browser</span> = <span class="str">"Safari"</span>;
+  <span class="kw">else if</span> (<span class="var">ua</span>.<span class="fn">indexOf</span>(<span class="str">"Firefox"</span>) > -<span class="num">1</span>) <span class="var">browser</span> = <span class="str">"Firefox"</span>;
+  <span class="kw">else if</span> (<span class="var">ua</span>.<span class="fn">indexOf</span>(<span class="str">"Edg"</span>) > -<span class="num">1</span>) <span class="var">browser</span> = <span class="str">"Edge"</span>;
+  <span class="kw">return</span> <span class="var">browser</span>;
+}
+
+GetPlayer().<span class="fn">SetVar</span>(<span class="str">"detectedBrowser"</span>, <span class="fn">getBrowserInfo</span>());`,
+   example:'Logging environment details when a learner reports an issue, to help reproduce browser-specific bugs.'},
+
+  {cat:'utilities',title:'Generate a Random Unique ID',desc:'Create a unique identifier string, useful for tagging a specific attempt or session.',difficulty:'basic',
+   plain:'Combines a timestamp with a random component so IDs generated even in the same millisecond do not collide.',
+   setup:'Call once per session or per attempt, store the result for use in tracking calls.',
+   code:`<span class="kw">function</span> <span class="fn">generateUniqueId</span>() {
+  <span class="kw">return</span> Date.<span class="fn">now</span>().<span class="fn">toString</span>(<span class="num">36</span>) + Math.<span class="fn">random</span>().<span class="fn">toString</span>(<span class="num">36</span>).<span class="fn">substring</span>(<span class="num">2</span>, <span class="num">9</span>);
+}
+
+GetPlayer().<span class="fn">SetVar</span>(<span class="str">"sessionId"</span>, <span class="fn">generateUniqueId</span>());`,
+   example:'Tagging each quiz attempt with a distinct ID so an LRS can group related xAPI statements together.'},
+
+  {cat:'utilities',title:'Copy Text to the Clipboard',desc:'Let a learner copy a code, reference number, or summary text with a single click.',difficulty:'basic',
+   plain:'Uses the modern Clipboard API with a fallback message if the browser blocks it (some corporate security policies restrict clipboard access).',
+   setup:'Attach to a "Copy" button, passing the text that should be copied.',
+   code:`<span class="kw">function</span> <span class="fn">copyToClipboard</span>(<span class="var">text</span>) {
+  <span class="kw">if</span> (navigator.<span class="var">clipboard</span>) {
+    navigator.<span class="var">clipboard</span>.<span class="fn">writeText</span>(<span class="var">text</span>).<span class="fn">then</span>(<span class="kw">function</span>() {
+      GetPlayer().<span class="fn">SetVar</span>(<span class="str">"copyConfirmation"</span>, <span class="str">"Copied to clipboard"</span>);
+    }).<span class="fn">catch</span>(<span class="kw">function</span>() {
+      GetPlayer().<span class="fn">SetVar</span>(<span class="str">"copyConfirmation"</span>, <span class="str">"Copy not available — please select and copy manually"</span>);
+    });
+  }
+}
+
+<span class="fn">copyToClipboard</span>(<span class="str">"CERT-2026-8841"</span>);`,
+   example:'A certificate slide with a completion code the learner needs to paste elsewhere, like an HR system.'},
+];
+
+let currentCat = 'all';
+let currentSearch = '';
+
+function renderSnippets() {
+  const grid = document.getElementById('snippet-grid');
+  const empty = document.getElementById('snip-empty');
+  const countEl = document.getElementById('snip-count');
+  const filtered = snippets.filter(s => {
+    const catMatch = currentCat === 'all' || s.cat === currentCat;
+    const q = currentSearch.toLowerCase();
+    const searchMatch = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || (s.plain && s.plain.toLowerCase().includes(q));
+    return catMatch && searchMatch;
+  });
+  if(filtered.length === 0){ grid.innerHTML=''; empty.style.display='block'; countEl.textContent='No snippets found'; return; }
+  empty.style.display='none';
+  countEl.textContent = 'Showing ' + filtered.length + ' snippet' + (filtered.length!==1?'s':'');
+  grid.innerHTML = filtered.map((s,i) => `
+    <div class="snippet-card" id="sc-${i}" onclick="toggleSnippet(${i})">
+      <div class="sc-header">
+        <div class="sc-left">
+          <div class="sc-cat-tag">${s.cat.charAt(0).toUpperCase()+s.cat.slice(1)}</div>
+          <div class="sc-title">${s.title}</div>
+          <div class="sc-desc">${s.desc}</div>
+          <div class="sc-meta">
+            <span class="sc-difficulty ${s.difficulty==='basic'?'diff-basic':s.difficulty==='inter'?'diff-inter':'diff-adv'}">${s.difficulty==='basic'?'Beginner':s.difficulty==='inter'?'Intermediate':'Advanced'}</span>
+          </div>
+        </div>
+        <div class="sc-arrow">▼</div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-section-title">💡 Plain English</div>
+        <div class="sc-plain">${s.plain}</div>
+        ${s.setup ? `<div class="sc-section-title">⚙️ Storyline Setup</div><div class="sc-setup">${s.setup}</div>` : ''}
+        <div class="sc-section-title">💻 JavaScript Code</div>
+        <div class="sc-code-wrap">
+          <div class="sc-code-header"><span class="sc-code-lang">JavaScript</span><button class="sc-copy-btn" onclick="copyCode(event,${i})" aria-label="Copy code">📋 Copy</button></div>
+          <pre class="sc-code"><code class="sc-code">${s.code}</code></pre>
+        </div>
+        ${s.example ? `<div class="sc-section-title">🎯 Real-World Example</div><div class="sc-plain">${s.example}</div>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+function toggleSnippet(i){
+  const cards = document.querySelectorAll('.snippet-card');
+  cards.forEach((c,idx)=>{ if(idx!==i) c.classList.remove('open'); });
+  cards[i]&&cards[i].classList.toggle('open');
+}
+
+function filterCatMobile(select){
+  currentCat = select.value;
+  renderSnippets();
+}
+
+function searchSnippets(){
+  currentSearch = document.getElementById('snip-search').value;
+  renderSnippets();
+}
+
+function copyCode(e, i){
+  e.stopPropagation();
+  const btn = e.target;
+  // Extract text content without HTML tags
+  const filtered = snippets.filter(s => {
+    const catMatch = currentCat === 'all' || s.cat === currentCat;
+    const q = currentSearch.toLowerCase();
+    const searchMatch = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
+    return catMatch && searchMatch;
+  });
+  const s = filtered[i];
+  if(!s) return;
+  // Strip HTML tags from code
+  const tmp = document.createElement('div');
+  tmp.innerHTML = s.code;
+  const plainCode = tmp.textContent || tmp.innerText || '';
+  navigator.clipboard.writeText(plainCode).then(()=>{
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied');},2000);
+  }).catch(()=>{
+    btn.textContent='✕ Failed';
+    setTimeout(()=>{btn.textContent='📋 Copy';},2000);
+  });
+}
+
+renderSnippets();
+</script>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-brand"><span class="logo-pulse"></span>MK. Madhu Kumar Sikilammetla</div><div class="footer-desc">Instructional Designer &amp; eLearning Developer. 7+ years building accessible, multilingual, SCORM/xAPI-compliant learning experiences.</div></div>
+    <div class="footer-col"><div class="footer-col-title">Portfolio</div><a href="work.html">All Projects</a><a href="case-study-aml.html">Case Study: AML</a><a href="case-study-bees.html">Case Study: Bees</a><a href="certifications.html">Certifications</a></div>
+    <div class="footer-col"><div class="footer-col-title">Knowledge</div><a href="articles.html">Articles</a><a href="resources.html">Free Templates</a><a href="id-frameworks.html">ID Cheat Sheet</a><a href="sl-snippets.html">JS Snippets</a></div>
+    <div class="footer-col"><div class="footer-col-title">Contact</div><a href="contact.html">Let's Talk</a><a href="process.html">Process</a><a href="services.html">Services</a><a href="https://www.linkedin.com/in/madhu-kumar-sikilammetla-22694598" target="_blank">LinkedIn</a><a href="faq.html">FAQ</a><a href="sitemap.html">Sitemap</a></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2026 Madhu Kumar Sikilammetla</div><div class="footer-social"><a href="https://www.linkedin.com/in/madhu-kumar-sikilammetla-22694598" target="_blank">LinkedIn</a><a href="https://drive.google.com/file/d/1wsBtUEBdSjdLwK7CxFID6ttaW6afTxf6/view" target="_blank">CV</a><a href="mailto:madhukumar5290@gmail.com">Email</a></div></div>
+</footer>
+<script src="main.js?v=6"></script>
+</body>
+</html>
